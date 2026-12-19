@@ -8,7 +8,9 @@
       "date": "2026.12.18",
       "files": [
         {"key": "viewer-android", "label": "안드로이드", "file": "files/GonsViewer-3.1.apk", "size": "2.6MB", "guide": "img/viewer-android.jpg"},
-        {"key": "viewer-pc", "label": "PC (Windows)", "file": "files/GonsViewer-PC-3.1.zip", "size": "5.5MB", "guide": "img/viewer-pc.jpg"}
+        {"key": "viewer-pc", "label": "PC (Windows)", "file": "files/GonsViewer-PC-3.1.zip", "size": "5.5MB", "guide": "img/viewer-pc.jpg"},
+        {"key": "viewer-iphone", "label": "아이폰", "url": "viewer/", "btn": "열기", "size": "웹앱 · 설치 파일 없음", "guide": "img/viewer-iphone.jpg", "guideTitle": "사용 방법"},
+        {"key": "viewer-manual", "label": "사용 설명서 (PDF)", "url": "files/GonsViewer-Manual-3.1.pdf", "btn": "보기", "newtab": true, "size": "1.5MB"}
       ]
     },
     {

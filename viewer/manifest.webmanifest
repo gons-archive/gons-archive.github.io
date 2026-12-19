@@ -1,0 +1,70 @@
+{
+ "name": "Gon's Viewer",
+ "short_name": "Gon's Viewer",
+ "description": "광고 없는 통합 문서 뷰어",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f4f6f9",
+ "theme_color": "#1f4e79",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "./",
+   "accept": {
+    "application/octet-stream": [
+     ".hwp",
+     ".hwpx",
+     ".pdf",
+     ".doc",
+     ".docx",
+     ".xls",
+     ".xlsx",
+     ".ppt",
+     ".pptx",
+     ".dwg",
+     ".dxf",
+     ".ai",
+     ".eps",
+     ".emf",
+     ".wmf",
+     ".txt",
+     ".md",
+     ".csv",
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".gif",
+     ".bmp",
+     ".webp",
+     ".svg",
+     ".tif",
+     ".tiff"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ }
+}
