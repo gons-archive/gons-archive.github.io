@@ -101,6 +101,15 @@ header .stat b{color:var(--ink);font-weight:500}
   </button>
   <ul class="items" id="sw-items"></ul>
 </section>
+<section class="folder" id="harbor" data-open="false">
+  <button class="fhead" type="button" aria-expanded="false" aria-controls="hb-items">
+    <svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M2 5a3 3 0 0 1 3-3h8l3 4h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="var(--fold)"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="var(--blue)" opacity=".55"/></svg>
+    <h2>항만설계 자료</h2>
+    <span class="n" id="hcount"></span>
+    <svg class="chev" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <ul class="items" id="hb-items"></ul>
+</section>
 
 <style>
 .support{margin-top:28px;border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:grid;gap:14px}
@@ -206,14 +215,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const num=v=>v==null?null:parseInt(String(v).replace(/[^0-9]/g,''),10)||0;
 const getCount=async url=>{try{const r=await fetch(url);if(!r.ok)return null;return num((await r.json()).count);}catch(e){return null;}};
 const evCount=async key=>{let v=await getCount(GC+encodeURIComponent('download-'+key)+'.json');if(v==null)v=await getCount(GC+encodeURIComponent('/download-'+key)+'.json');return v;};
-const ul=document.getElementById('sw-items'),cnt=document.getElementById('count');
 const fileBtn=f=>f.url?`<a class="dl on" href="${esc(f.url)}"${f.newtab?' target="_blank" rel="noopener"':''} data-k="${esc(f.key)}" data-l="${esc(f.label)}">${esc(f.btn||'열기')}</a>`:f.file?`<a class="dl on" href="${esc(f.file)}" download data-k="${esc(f.key)}" data-l="${esc(f.label)}">다운로드</a>`:'<span class="dl" aria-disabled="true">준비 중</span>';
 const fileRow=f=>`<div class="frow"><span class="plat">${esc(f.label)}</span><span class="size">${esc(f.size||'')}</span><span class="cnt" data-k="${esc(f.key)}"></span>${fileBtn(f)}${f.guide?`<details class="guide"><summary>${esc(f.guideTitle||'설치 방법')}</summary><img src="${esc(f.guide)}" alt="${esc(f.label)} ${esc(f.guideTitle||'설치 방법')} 안내" loading="lazy"></details>`:''}</div>`;
-const render=list=>{
+const render=(list,ul,cnt)=>{
   ul.innerHTML=list.map(x=>`<li class="item"><details class="sub"><summary><div class="app" aria-hidden="true">${esc(x.mark)}</div><div><h3>${esc(x.name)}</h3><div class="ver"><span>최신 버전 <b>${x.version?esc(x.version):'등록 전'}</b></span>${x.date?`<span>${esc(x.date)}</span>`:''}</div></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>${x.files.length?`<div class="files">${x.files.map(fileRow).join('')}</div>`:'<p class="empty2">아직 등록된 파일이 없습니다.</p>'}</details></li>`).join('');
   cnt.textContent=list.length+'개';
 };
 const stats=async list=>{
+  const ul=document.body;
   const keys=list.flatMap(x=>x.files.map(f=>f.key));
   const [vis,...dls]=await Promise.all([getCount(GC+'/.json'),...keys.map(evCount)]);
   if(vis==null&&dls.every(v=>v==null))return;
@@ -222,11 +231,11 @@ const stats=async list=>{
   document.getElementById('dltot').textContent=dls.some(v=>v!=null)?dls.reduce((a,v)=>a+(v||0),0).toLocaleString('ko-KR'):'-';
   keys.forEach((k,i)=>{const el=ul.querySelector('.cnt[data-k="'+k+'"]');if(el&&dls[i]!=null)el.textContent=dls[i].toLocaleString('ko-KR')+'회';});
 };
-ul.addEventListener('click',e=>{
+document.addEventListener('click',e=>{
   const a=e.target.closest('a.dl[data-k]');if(!a)return;
   try{window.goatcounter&&window.goatcounter.count({path:'download-'+a.dataset.k,title:'다운로드 '+a.dataset.k,event:true});}catch(err){}
 });
-fetch('versions.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{render(d.software);stats(d.software);}).catch(()=>{ul.innerHTML='<li class="empty" style="padding:20px;color:var(--mute)">자료 목록을 불러오지 못했습니다. 새로고침해 보세요.</li>';});
+fetch('versions.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const hb=d.harbor||[];render(d.software,document.getElementById('sw-items'),document.getElementById('count'));render(hb,document.getElementById('hb-items'),document.getElementById('hcount'));stats(d.software.concat(hb));}).catch(()=>{document.getElementById('sw-items').innerHTML='<li class="empty" style="padding:20px;color:var(--mute)">자료 목록을 불러오지 못했습니다. 새로고침해 보세요.</li>';});
 const SB={url:'',key:''};
 const bdOff=document.getElementById('bd-off'),bdOn=document.getElementById('bd-on');
 if(SB.url&&SB.key){
@@ -274,8 +283,8 @@ cb.addEventListener('click',async()=>{
   catch(e){const r=document.createRange();r.selectNodeContents(an);const s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='선택됨, 복사하세요';}
   setTimeout(()=>{cb.textContent='계좌번호 복사';},2000);
 });
-const f=document.getElementById('software'),b=f.querySelector('.fhead');
-b.addEventListener('click',()=>{const o=f.dataset.open!=='true';f.dataset.open=o;b.setAttribute('aria-expanded',o);});
+document.querySelectorAll('section.folder').forEach(f=>{const b=f.querySelector('.fhead');
+b.addEventListener('click',()=>{const o=f.dataset.open!=='true';f.dataset.open=o;b.setAttribute('aria-expanded',o);});});
 }
 </script>
 </body>

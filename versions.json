@@ -83,5 +83,54 @@
         }
       ]
     }
+  ],
+  "harbor": [
+    {
+      "id": "harborsearch",
+      "name": "항만기준 검색",
+      "mark": "H",
+      "version": "1.02",
+      "date": "2026.12.20",
+      "files": [
+        {
+          "key": "harbor-android",
+          "label": "안드로이드",
+          "url": "https://gon-harbor-search.pages.dev/",
+          "btn": "열기",
+          "size": "웹앱 · 설치 파일 없음",
+          "guide": "img/harbor-android.jpg",
+          "guideTitle": "사용 방법",
+          "newtab": true
+        },
+        {
+          "key": "harbor-pc",
+          "label": "PC (Windows)",
+          "url": "https://gon-harbor-search.pages.dev/",
+          "btn": "열기",
+          "size": "웹앱 · 설치 파일 없음",
+          "guide": "img/harbor-pc.jpg",
+          "guideTitle": "사용 방법",
+          "newtab": true
+        },
+        {
+          "key": "harbor-iphone",
+          "label": "아이폰·아이패드",
+          "url": "https://gon-harbor-search.pages.dev/",
+          "btn": "열기",
+          "size": "웹앱 · 설치 파일 없음",
+          "guide": "img/harbor-iphone.jpg",
+          "guideTitle": "사용 방법",
+          "newtab": true
+        },
+        {
+          "key": "harbor-manual",
+          "label": "사용 설명서 (PDF)",
+          "url": "files/HarborCodeSearch-Manual-1.02.pdf",
+          "btn": "보기",
+          "newtab": true,
+          "size": "1.3MB"
+        }
+      ]
+    }
   ]
 }
