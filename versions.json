@@ -94,7 +94,9 @@
           "key": "pdfdiet-pc",
           "label": "PC (Windows)",
           "file": "files/PDFDiet-PC-2.0.exe",
-          "size": "5.4MB"
+          "size": "5.4MB",
+          "guide": "img/pdfdiet-pc.jpg",
+          "guideTitle": "실행 방법"
         }
       ]
     }
