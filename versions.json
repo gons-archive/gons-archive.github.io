@@ -93,32 +93,12 @@
       "date": "2026.12.20",
       "files": [
         {
-          "key": "harbor-android",
-          "label": "안드로이드",
+          "key": "harbor-web",
+          "label": "웹앱 (PC·안드로이드·아이폰 공용)",
           "url": "https://gon-harbor-search.pages.dev/",
           "btn": "열기",
-          "size": "웹앱 · 설치 파일 없음",
-          "guide": "img/harbor-android.jpg",
-          "guideTitle": "사용 방법",
-          "newtab": true
-        },
-        {
-          "key": "harbor-pc",
-          "label": "PC (Windows)",
-          "url": "https://gon-harbor-search.pages.dev/",
-          "btn": "열기",
-          "size": "웹앱 · 설치 파일 없음",
-          "guide": "img/harbor-pc.jpg",
-          "guideTitle": "사용 방법",
-          "newtab": true
-        },
-        {
-          "key": "harbor-iphone",
-          "label": "아이폰·아이패드",
-          "url": "https://gon-harbor-search.pages.dev/",
-          "btn": "열기",
-          "size": "웹앱 · 설치 파일 없음",
-          "guide": "img/harbor-iphone.jpg",
+          "size": "설치 파일 없음",
+          "guide": "img/harbor-all.jpg",
           "guideTitle": "사용 방법",
           "newtab": true
         },
