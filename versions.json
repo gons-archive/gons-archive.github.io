@@ -7,10 +7,38 @@
       "version": "3.1",
       "date": "2026.12.18",
       "files": [
-        {"key": "viewer-android", "label": "안드로이드", "file": "files/GonsViewer-3.1.apk", "size": "2.6MB", "guide": "img/viewer-android.jpg"},
-        {"key": "viewer-pc", "label": "PC (Windows)", "file": "files/GonsViewer-PC-3.1.zip", "size": "5.5MB", "guide": "img/viewer-pc.jpg"},
-        {"key": "viewer-iphone", "label": "아이폰", "url": "viewer/", "btn": "열기", "size": "웹앱 · 설치 파일 없음", "guide": "img/viewer-iphone.jpg", "guideTitle": "사용 방법"},
-        {"key": "viewer-manual", "label": "사용 설명서 (PDF)", "url": "files/GonsViewer-Manual-3.1.pdf", "btn": "보기", "newtab": true, "size": "1.5MB"}
+        {
+          "key": "viewer-android",
+          "label": "안드로이드",
+          "file": "files/GonsViewer-3.1.apk",
+          "size": "2.6MB",
+          "guide": "img/viewer-android.jpg"
+        },
+        {
+          "key": "viewer-pc",
+          "label": "PC (Windows)",
+          "file": "files/GonsViewer-PC-3.1.zip",
+          "size": "5.5MB",
+          "guide": "img/viewer-pc.jpg"
+        },
+        {
+          "key": "viewer-iphone",
+          "label": "아이폰",
+          "url": "viewer/",
+          "btn": "열기",
+          "size": "웹앱 · 설치 파일 없음",
+          "guide": "img/viewer-iphone.jpg",
+          "guideTitle": "사용 방법",
+          "newtab": true
+        },
+        {
+          "key": "viewer-manual",
+          "label": "사용 설명서 (PDF)",
+          "url": "files/GonsViewer-Manual-3.1.pdf",
+          "btn": "보기",
+          "newtab": true,
+          "size": "1.5MB"
+        }
       ]
     },
     {
@@ -20,10 +48,39 @@
       "version": "3.3",
       "date": "2026.12.20",
       "files": [
-        {"key": "direct-android", "label": "안드로이드", "file": "files/GonsDirect-3.3.apk", "size": "152KB", "guide": "img/direct-android.jpg"},
-        {"key": "direct-pc", "label": "PC (Windows)", "file": "files/GonsDirect-PC-3.3.zip", "size": "315KB", "guide": "img/direct-pc.jpg", "guideTitle": "사용 방법"},
-        {"key": "direct-iphone", "label": "아이폰·아이패드", "url": "https://gons-direct.pages.dev/", "btn": "열기", "size": "웹앱 · 설치 파일 없음", "guide": "img/direct-iphone.jpg", "guideTitle": "사용 방법"},
-        {"key": "direct-manual", "label": "사용 설명서 (PDF)", "url": "files/GonsDirect-Manual-3.3.pdf", "btn": "보기", "newtab": true, "size": "308KB"}
+        {
+          "key": "direct-android",
+          "label": "안드로이드",
+          "file": "files/GonsDirect-3.3.apk",
+          "size": "152KB",
+          "guide": "img/direct-android.jpg"
+        },
+        {
+          "key": "direct-pc",
+          "label": "PC (Windows)",
+          "file": "files/GonsDirect-PC-3.3.zip",
+          "size": "315KB",
+          "guide": "img/direct-pc.jpg",
+          "guideTitle": "사용 방법"
+        },
+        {
+          "key": "direct-iphone",
+          "label": "아이폰·아이패드",
+          "url": "https://gons-direct.pages.dev/",
+          "btn": "열기",
+          "size": "웹앱 · 설치 파일 없음",
+          "guide": "img/direct-iphone.jpg",
+          "guideTitle": "사용 방법",
+          "newtab": true
+        },
+        {
+          "key": "direct-manual",
+          "label": "사용 설명서 (PDF)",
+          "url": "files/GonsDirect-Manual-3.3.pdf",
+          "btn": "보기",
+          "newtab": true,
+          "size": "308KB"
+        }
       ]
     }
   ]
