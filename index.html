@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GON'S ARCHIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE plain and personal: a file room, nothing more
+   IDEA a tidy folder drawer: one folder, its programs inside
+   PICTURE the folder tree itself, drawn large as the page
+   COLOUR white ground, ink, one deep blue for folders, green-free
+   TYPE IBM Plex Sans KR + Noto Sans KR
+   LAYOUT title across the top, folder tree beneath at full width; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#14181c,#e9edf1);--mute:light-dark(#5b6670,#9aa6b1);--line:light-dark(#e3e7eb,#25303a);--panel:light-dark(#f4f6f8,#161e26);--blue:light-dark(#1f4f8f,#7fb0ec);--fold:light-dark(#2b63ad,#4d86cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;line-height:1.15;letter-spacing:-.02em;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--fold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px}
+header h1{font-size:clamp(32px,5vw,48px)}
+</style>
+<div class="wrap">
+<header><h1>GON'S ARCHIVE</h1></header>
+
+<style>
+.folder{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fhead{display:flex;align-items:center;gap:14px;width:100%;padding:18px 20px;background:var(--panel);border:0;color:var(--ink);text-align:left;min-height:64px}
+.fhead h2{font-size:22px;flex:1}
+.fhead .n{font-size:14px;color:var(--mute);white-space:nowrap}
+.chev{transition:transform .2s}
+.folder[data-open=false] .chev{transform:rotate(-90deg)}
+.folder[data-open=false] .items{display:none}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:18px 20px 18px 36px;border-top:1px solid var(--line);position:relative}
+.item::before{content:"";position:absolute;left:30px;top:0;bottom:50%;border-left:2px solid var(--line);border-bottom:2px solid var(--line);width:10px;border-bottom-left-radius:6px}
+.app{width:44px;height:44px;border-radius:10px;background:var(--fold);display:grid;place-items:center;color:#fff;font:700 15px "IBM Plex Sans KR",sans-serif;margin-left:12px}
+.item h3{font-size:19px;padding-left:12px}
+.ver{padding-left:12px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.ver b{color:var(--ink);font-weight:500}
+.dl{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.dl.on{background:var(--fold);border-color:var(--fold);color:#fff}
+.files{grid-column:2/-1;display:grid;gap:10px;margin-top:12px;padding-left:12px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.plat{font-weight:700;min-width:7.5em}
+.size{color:var(--mute);font-size:14px;white-space:nowrap;margin-right:auto}
+.guide{flex-basis:100%}
+.guide summary{cursor:pointer;color:var(--blue);font-size:15px;min-height:32px;display:flex;align-items:center}
+.gnote{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--panel);font-size:15px;max-width:560px}
+.guide img{display:block;width:100%;max-width:560px;height:auto;margin-top:10px;border-radius:10px;border:1px solid var(--line)}
+@media(max-width:560px){.files{grid-column:1/-1;padding-left:0}.frow .dl{margin-left:0}
+.item{grid-template-columns:44px minmax(0,1fr);padding-left:28px}.item::before{left:22px}.dl{grid-column:2;justify-self:start;margin-left:12px;margin-top:6px}}
+</style>
+<section class="folder" id="software" data-open="true">
+  <button class="fhead" type="button" aria-expanded="true" aria-controls="sw-items">
+    <svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M2 5a3 3 0 0 1 3-3h8l3 4h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="var(--fold)"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="var(--blue)" opacity=".55"/></svg>
+    <h2>Gon's Software</h2>
+    <span class="n" id="count"></span>
+    <svg class="chev" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <ul class="items" id="sw-items"></ul>
+</section>
+
+<style>
+.support{margin-top:28px;border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:grid;gap:14px}
+.support{display:block;padding:8px 20px}
+.support h2{font-size:22px;flex:1}
+.support summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px}
+.support summary::-webkit-details-marker{display:none}
+.support[open] summary svg{transform:rotate(180deg)}
+.support[open]{padding-bottom:22px}
+.support>:not(summary){margin-top:12px}
+.support p{margin:0;color:var(--mute)}
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 16px;border-radius:12px;background:var(--panel)}
+.bank{display:flex;align-items:center;gap:10px;font-weight:700}
+.bank i{width:28px;height:28px;border-radius:8px;background:#fee500;display:grid;place-items:center;font-style:normal;color:#191919;font-size:14px}
+.num{font:600 19px "IBM Plex Sans KR",sans-serif;letter-spacing:.01em;white-space:nowrap;margin-right:auto}
+.copy{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--fold);background:var(--bg);color:var(--blue);white-space:nowrap}
+</style>
+<style>
+.greet{margin-top:28px;border-top:2px solid var(--ink);padding-top:22px}
+.greet h2{font-size:clamp(24px,3.4vw,32px)}
+.greet .sub{margin:4px 0 16px;color:var(--mute);font-size:15px}
+.greet p{margin:0 0 14px;max-width:44em}
+.greet .sig{margin-top:18px;font-weight:700}
+.sup2{margin-top:28px;border:1px solid var(--line);border-radius:14px;padding:22px 20px}
+.sup2 h2{font-size:22px}
+.sup2 p{margin:10px 0 0;color:var(--mute)}
+.acct{display:grid;gap:6px;padding:14px 16px;border-radius:12px;background:var(--panel);margin-top:12px}
+.acct div{display:flex;flex-wrap:wrap;gap:4px 12px}
+.acct b{min-width:5em;font-weight:500;color:var(--mute)}
+.acct .num{font:600 19px "IBM Plex Sans KR",sans-serif;white-space:nowrap}
+.sup2 details{margin-top:14px}
+.sup2 summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:10px;border:1px solid var(--fold);color:var(--blue);list-style:none}
+.sup2 summary::-webkit-details-marker{display:none}
+.copy{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--fold);background:var(--bg);color:var(--blue);white-space:nowrap;margin-top:6px;justify-self:start}
+.fold{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:0 20px}
+.fold:first-of-type{margin-top:28px}
+.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:60px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary h2{font-size:22px;flex:1}
+.fold[open] summary svg{transform:rotate(180deg)}
+.fold .body{padding:2px 0 22px}
+.fold .body p{margin:0 0 14px;color:var(--ink);max-width:44em}
+</style>
+<details class="fold" id="greet">
+  <summary><h2>개발자 인사말</h2><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+  <div class="body">
+  <p>안녕하십니까.<br>GON'S ARCHIVE를 방문해 주셔서 감사합니다.</p>
+  <p>저는 20여 년 이상 항만 및 해안 분야의 설계 실무에 종사해 왔으며, 항만 및 해안기술사로서 현장에서 다양한 경험과 기술적 고민을 이어가고 있습니다.</p>
+  <p>업무를 수행하다 보면 반복되는 작업이나 기존 프로그램만으로는 해결하기 어려운 불편함을 종종 경험하게 됩니다. 이러한 과정에서 조금이나마 업무에 도움이 될 수 있는 프로그램과 각종 자료를 직접 만들기 시작하였고, 혼자 활용하는 것에 그치기보다는 같은 분야에서 일하는 분들과 함께 나누면 좋겠다는 생각으로 본 자료실을 개설하게 되었습니다.</p>
+  <p>이곳에 공개하는 모든 개발 자료와 소프트웨어는 원칙적으로 무료 제공을 기본으로 합니다. 다만, 자료와 프로그램을 임의로 가공하거나 수정하여 상업적 목적으로 무단 배포·판매·제공하는 행위는 금지하오니 이 점 양해하여 주시기 바랍니다.</p>
+  <p>아울러 소프트웨어 개발 과정에서 기존 프로그램의 기능과 사용 방식 등을 충분히 참고하고 벤치마킹하였으나, 관련 법적 라이선스 및 저작권을 침해하지 않는 범위에서 개발하였음을 말씀드립니다. 그럼에도 불구하고 저작권이나 라이선스 등과 관련하여 문제가 될 수 있는 사항을 발견하신다면 주저하지 마시고 연락해 주시기 바랍니다. 해당 내용을 확인한 후 문제가 있는 자료는 즉시 게시 중단 또는 삭제하도록 하겠습니다.</p>
+  <p>본 자료실에서 제공하는 프로그램과 자료가 모든 분의 업무를 완벽하게 해결해 드릴 수는 없겠지만, 업무 중 마주하는 작은 불편함을 해소하고 작업 시간을 조금이라도 줄이는 데 도움이 된다면 그것만으로도 충분히 보람을 느낄 것 같습니다.</p>
+  <p>사용하시면서 불편한 점이나 수정이 필요한 사항, 추가되었으면 하는 기능과 개선 의견이 있다면 게시판을 통해 자유롭게 남겨주시기 바랍니다. 보내주신 의견은 향후 자료와 프로그램을 개선하는 데 소중히 활용하겠습니다.</p>
+  <p>솔직히 이 자료실을 언제까지 운영할 수 있을지는 장담하기 어렵습니다. 다만 운영하는 동안만큼은 꾸준히 자료를 보완하고 새로운 프로그램을 개발하여 공유할 수 있도록 노력하겠습니다.</p>
+  <p>제가 만든 작은 결과물이 누군가에게는 유용한 도구가 되기를 바랍니다.</p>
+  <p>방문해 주셔서 감사합니다.</p>
+  <p class="sig">김영곤 드림</p>
+  </div>
+</details>
+<details class="fold" id="support">
+  <summary><h2>후원 안내</h2><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+  <div class="body">
+  <p>이곳의 자료와 프로그램이 계속 발전할 수 있도록 자발적인 후원을 받고 있습니다.</p>
+  <p>보내주신 후원금은 새로운 프로그램 개발과 기존 프로그램의 업데이트에 사용하겠습니다. 후원 여부와 관계없이 모든 자료는 동일하게 이용하실 수 있습니다.</p>
+  <div class="acct">
+    <div><b>은행명</b><span>카카오뱅크</span></div>
+    <div><b>계좌번호</b><span class="num" id="acctnum">3333-02-6305023</span></div>
+    <div><b>예금주</b><span>김영곤</span></div>
+    <button class="copy" type="button" id="copybtn">계좌번호 복사</button>
+  </div>
+  </div>
+</details>
+</div>
+
+<script>
+{
+const items=[
+  {name:"Gon's viewer",mark:"V",ver:"3.1",date:"2026.12.18",files:[
+    {label:'안드로이드',file:'files/GonsViewer-3.1.apk',name:'GonsViewer-3.1.apk',size:'2.6MB',guide:'img/viewer-android.jpg'},
+    {label:'PC (Windows)',file:'files/GonsViewer-PC-3.1.zip',name:'GonsViewer-PC-3.1.zip',size:'5.5MB',guide:'img/viewer-pc.jpg'}
+  ]},
+  {name:"Gon's Direct",mark:"D",ver:"",date:"",files:[]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ul=document.getElementById('sw-items');
+const fileRow=f=>`<div class="frow"><span class="plat">${esc(f.label)}</span><span class="size">${esc(f.size)}</span>${f.file?`<a class="dl on" href="${esc(f.file)}" download data-f="${esc(f.file)}" data-n="${esc(f.name)}">다운로드</a>`:'<span class="dl" aria-disabled="true">준비 중</span>'}<details class="guide"><summary>설치 방법</summary>${f.note?`<p class="gnote">${esc(f.note)}</p>`:''}<img src="${esc(f.guide)}" alt="${esc(f.label)} 설치 방법 안내" loading="lazy"></details></div>`;
+ul.innerHTML=items.map(x=>`<li class="item"><div class="app" aria-hidden="true">${esc(x.mark)}</div><div><h3>${esc(x.name)}</h3><div class="ver"><span>최신 버전 <b>${x.ver?esc(x.ver):'등록 전'}</b></span>${x.date?`<span>${esc(x.date)}</span>`:''}</div></div>${x.files.length?'':'<span class="dl" aria-disabled="true">등록 전</span>'}${x.files.length?`<div class="files">${x.files.map(fileRow).join('')}</div>`:''}</li>`).join('');
+document.getElementById('count').textContent=items.length+'개';
+}
+  catch(err){window.open(a.href,'_blank','noopener');}
+  finally{a.textContent=t;}
+});
+const cb=document.getElementById('copybtn'),an=document.getElementById('acctnum');
+cb.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('카카오뱅크 3333-02-6305023 김영곤');cb.textContent='복사됨';}
+  catch(e){const r=document.createRange();r.selectNodeContents(an);const s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='선택됨, 복사하세요';}
+  setTimeout(()=>{cb.textContent='계좌번호 복사';},2000);
+});
+const f=document.getElementById('software'),b=f.querySelector('.fhead');
+b.addEventListener('click',()=>{const o=f.dataset.open!=='true';f.dataset.open=o;b.setAttribute('aria-expanded',o);});
+}
+</script>
+</body>
+</html>
