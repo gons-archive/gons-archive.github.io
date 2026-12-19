@@ -17,9 +17,14 @@
       "id": "direct",
       "name": "Gon's Direct",
       "mark": "D",
-      "version": "",
-      "date": "",
-      "files": []
+      "version": "3.3",
+      "date": "2026.12.20",
+      "files": [
+        {"key": "direct-android", "label": "안드로이드", "file": "files/GonsDirect-3.3.apk", "size": "152KB", "guide": "img/direct-android.jpg"},
+        {"key": "direct-pc", "label": "PC (Windows)", "file": "files/GonsDirect-PC-3.3.zip", "size": "315KB", "guide": "img/direct-pc.jpg", "guideTitle": "사용 방법"},
+        {"key": "direct-iphone", "label": "아이폰·아이패드", "url": "https://gons-direct.pages.dev/", "btn": "열기", "size": "웹앱 · 설치 파일 없음", "guide": "img/direct-iphone.jpg", "guideTitle": "사용 방법"},
+        {"key": "direct-manual", "label": "사용 설명서 (PDF)", "url": "files/GonsDirect-Manual-3.3.pdf", "btn": "보기", "newtab": true, "size": "308KB"}
+      ]
     }
   ]
 }
