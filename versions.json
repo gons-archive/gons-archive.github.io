@@ -82,6 +82,21 @@
           "size": "308KB"
         }
       ]
+    },
+    {
+      "id": "pdfdiet",
+      "name": "PDF 다이어트",
+      "mark": "P",
+      "version": "2.0",
+      "date": "2026.12.20",
+      "files": [
+        {
+          "key": "pdfdiet-pc",
+          "label": "PC (Windows)",
+          "file": "files/PDFDiet-PC-2.0.exe",
+          "size": "5.4MB"
+        }
+      ]
     }
   ],
   "harbor": [
