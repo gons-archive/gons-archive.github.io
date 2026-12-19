@@ -97,6 +97,14 @@
           "size": "5.4MB",
           "guide": "img/pdfdiet-pc.jpg",
           "guideTitle": "실행 방법"
+        },
+        {
+          "key": "pdfdiet-manual",
+          "label": "사용 설명서 (PDF)",
+          "url": "files/PDFDiet-Manual-2.0.pdf",
+          "btn": "보기",
+          "newtab": true,
+          "size": "0.7MB"
         }
       ]
     }
