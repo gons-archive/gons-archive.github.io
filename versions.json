@@ -94,12 +94,18 @@
       "files": [
         {
           "key": "harbor-web",
-          "label": "웹앱 (PC·안드로이드·아이폰 공용)",
+          "label": "열기",
           "url": "https://gon-harbor-search.pages.dev/",
           "btn": "열기",
-          "size": "설치 파일 없음",
-          "guide": "img/harbor-all.jpg",
-          "guideTitle": "사용 방법",
+          "size": "PC·안드로이드·아이폰 공용",
+          "newtab": true
+        },
+        {
+          "key": "harbor-guide",
+          "label": "사용 방법",
+          "url": "img/harbor-all.jpg",
+          "btn": "보기",
+          "size": "그림 안내",
           "newtab": true
         },
         {
