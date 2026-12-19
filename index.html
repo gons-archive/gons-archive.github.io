@@ -144,8 +144,45 @@ header .stat b{color:var(--ink);font-weight:500}
 .fold[open] summary svg{transform:rotate(180deg)}
 .fold .body{padding:2px 0 22px}
 .fold .body p{margin:0 0 14px;color:var(--ink);max-width:44em}
+.bd-list{display:grid;gap:10px;margin:0 0 16px;padding:0;list-style:none}
+.bd-post{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.bd-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:14px}
+.bd-head b{font-weight:700}
+.bd-head time{color:var(--mute)}
+.bd-body{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.bd-form{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.bd-form label{font-size:14px;color:var(--mute)}
+.bd-form input,.bd-form textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.bd-form textarea{min-height:120px;resize:vertical}
+.bd-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.bd-count{font-size:13px;color:var(--mute)}
+.bd-btn{min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--fold);background:var(--fold);color:#fff}
+.bd-btn.more{background:var(--bg);color:var(--blue)}
+.bd-msg{font-size:14px;color:var(--mute);min-height:1.4em}
+.bd-note{font-size:13px;color:var(--mute);margin:0 0 12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
 
+<details class="fold" id="board">
+  <summary><h2>사용자 게시판</h2><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+  <div class="body">
+    <p class="bd-note">자유롭게 의견과 질문을 남겨 주세요. 글은 누구나 볼 수 있으니 개인정보나 비밀번호는 적지 마세요. 광고나 부적절한 글은 삭제될 수 있습니다.</p>
+    <div id="bd-off" hidden><p>게시판을 준비하고 있습니다. 곧 열립니다.</p></div>
+    <div id="bd-on" hidden>
+      <ul class="bd-list" id="bd-list"></ul>
+      <p style="margin:0 0 16px"><button class="bd-btn more" type="button" id="bd-more" hidden>이전 글 더 보기</button></p>
+      <form class="bd-form" id="bd-form" autocomplete="off">
+        <label for="bd-name">이름 (아무 이름이나 가능, 30자 이내)</label>
+        <input id="bd-name" maxlength="30" required>
+        <label for="bd-text">내용 (1,000자 이내)</label>
+        <textarea id="bd-text" required></textarea>
+        <input class="hp" id="bd-hp" tabindex="-1" aria-hidden="true">
+        <div class="bd-row"><span class="bd-count" id="bd-count">0 / 1000</span><button class="bd-btn" type="submit" id="bd-send">글 올리기</button></div>
+        <p class="bd-msg" id="bd-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</details>
 <details class="fold" id="support">
   <summary><h2>후원 안내</h2><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
   <div class="body">
@@ -190,6 +227,47 @@ ul.addEventListener('click',e=>{
   try{window.goatcounter&&window.goatcounter.count({path:'download-'+a.dataset.k,title:'다운로드 '+a.dataset.k,event:true});}catch(err){}
 });
 fetch('versions.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{render(d.software);stats(d.software);}).catch(()=>{ul.innerHTML='<li class="empty" style="padding:20px;color:var(--mute)">자료 목록을 불러오지 못했습니다. 새로고침해 보세요.</li>';});
+const SB={url:'',key:''};
+const bdOff=document.getElementById('bd-off'),bdOn=document.getElementById('bd-on');
+if(SB.url&&SB.key){
+  bdOn.hidden=false;
+  const L=document.getElementById('bd-list'),more=document.getElementById('bd-more'),form=document.getElementById('bd-form'),txt=document.getElementById('bd-text'),nm=document.getElementById('bd-name'),msg=document.getElementById('bd-msg'),cntEl=document.getElementById('bd-count'),send=document.getElementById('bd-send');
+  const H={apikey:SB.key,Authorization:'Bearer '+SB.key};
+  const PAGE=20;let off=0;
+  const len=t=>[...t].length;
+  const item=p=>{const li=document.createElement('li');li.className='bd-post';const h=document.createElement('div');h.className='bd-head';const b=document.createElement('b');b.textContent=p.name;const t=document.createElement('time');t.textContent=new Date(p.created_at).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'});h.append(b,t);const d=document.createElement('p');d.className='bd-body';d.textContent=p.body;li.append(h,d);return li;};
+  const load=async(reset)=>{
+    if(reset){off=0;L.textContent='';}
+    try{
+      const r=await fetch(SB.url+'/rest/v1/posts?select=id,name,body,created_at&order=id.desc&limit='+PAGE+'&offset='+off,{headers:H});
+      if(!r.ok)throw new Error(r.status);
+      const rows=await r.json();
+      rows.forEach(p=>L.append(item(p)));
+      off+=rows.length;more.hidden=rows.length<PAGE;
+      if(!L.children.length){const e=document.createElement('li');e.className='bd-note';e.textContent='아직 글이 없습니다. 첫 글을 남겨 보세요.';L.append(e);}
+    }catch(e){msg.textContent='글 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 보세요.';}
+  };
+  more.addEventListener('click',()=>load(false));
+  txt.addEventListener('input',()=>{cntEl.textContent=len(txt.value)+' / 1000';});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(document.getElementById('bd-hp').value)return;
+    const name=nm.value.trim(),body=txt.value.trim();
+    if(!name||!body){msg.textContent='이름과 내용을 입력해 주세요.';return;}
+    if(len(name)>30||len(body)>1000){msg.textContent='글자 수를 줄여 주세요.';return;}
+    let last=0;try{last=+localStorage.getItem('bd-last')||0;}catch(err){}
+    if(Date.now()-last<30000){msg.textContent='잠시 뒤에 다시 올려 주세요. 연속 글쓰기는 30초 간격으로 제한됩니다.';return;}
+    send.disabled=true;msg.textContent='올리는 중…';
+    try{
+      const r=await fetch(SB.url+'/rest/v1/posts',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name,body})});
+      if(!r.ok)throw new Error(r.status);
+      try{localStorage.setItem('bd-last',String(Date.now()));}catch(err){}
+      txt.value='';cntEl.textContent='0 / 1000';msg.textContent='글을 올렸습니다.';load(true);
+    }catch(err){msg.textContent='글을 올리지 못했습니다. 잠시 뒤 다시 시도해 주세요.';}
+    finally{send.disabled=false;}
+  });
+  document.getElementById('board').addEventListener('toggle',function once(ev){if(ev.target.open){load(true);ev.target.removeEventListener('toggle',once);}});
+}else{bdOff.hidden=false;}
 const cb=document.getElementById('copybtn'),an=document.getElementById('acctnum');
 cb.addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText('카카오뱅크 3333-02-6305023 김영곤');cb.textContent='복사됨';}
