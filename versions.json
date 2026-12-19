@@ -1,0 +1,23 @@
+{
+  "software": [
+    {
+      "id": "viewer",
+      "name": "Gon's viewer",
+      "mark": "V",
+      "version": "3.1",
+      "date": "2026.12.18",
+      "files": [
+        {"key": "viewer-android", "label": "안드로이드", "file": "files/GonsViewer-3.1.apk", "size": "2.6MB", "guide": "img/viewer-android.jpg"},
+        {"key": "viewer-pc", "label": "PC (Windows)", "file": "files/GonsViewer-PC-3.1.zip", "size": "5.5MB", "guide": "img/viewer-pc.jpg"}
+      ]
+    },
+    {
+      "id": "direct",
+      "name": "Gon's Direct",
+      "mark": "D",
+      "version": "",
+      "date": "",
+      "files": []
+    }
+  ]
+}
