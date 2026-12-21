@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#0a1a38">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김영곤 자료방</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +14,7 @@
    COLOUR white ground, ink, one deep blue for folders, green-free
    TYPE IBM Plex Sans KR + Noto Sans KR
    LAYOUT title across the top, folder tree beneath at full width; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#14181c,#e9edf1);--mute:light-dark(#5b6670,#9aa6b1);--line:light-dark(#e3e7eb,#25303a);--panel:light-dark(#f4f6f8,#161e26);--blue:light-dark(#1f4f8f,#7fb0ec);--fold:light-dark(#2b63ad,#4d86cf)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a1a38;--ink:#e8eefb;--mute:#9fb0d0;--line:#223863;--panel:#11264d;--blue:#8fb8ff;--fold:#2f6bd6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;line-height:1.15;letter-spacing:-.02em;margin:0}
@@ -28,6 +28,11 @@ button{font:inherit;cursor:pointer}
 
 <style>
 header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px}
+header{position:relative}
+.xmas{position:absolute;right:2px;top:-4px}
+.xmas .l{animation:tw 1.6s ease-in-out infinite;transform-box:fill-box}
+.xmas .l.a{fill:#ff5d5d;animation-delay:0s}.xmas .l.b{fill:#ffe14d;animation-delay:.5s}.xmas .l.c{fill:#6cc7ff;animation-delay:1s}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1;filter:drop-shadow(0 0 3px currentColor)}}
 header h1{font-size:clamp(32px,5vw,48px)}
 header .en{margin:6px 0 0;font-size:clamp(27px,3.9vw,36px);color:var(--mute);font-family:"IBM Plex Sans KR",sans-serif}
 header .stat{margin:10px 0 0;font-size:14px;color:var(--mute)}
@@ -35,7 +40,9 @@ header .stat b{color:var(--ink);font-weight:500}
 .cnt{font-size:13px;color:var(--mute);white-space:nowrap}
 </style>
 <div class="wrap">
-<header><h1>김영곤 자료방</h1><p class="en">(Gon's Archive)</p><p class="stat" id="stat" hidden>방문자 <b id="vis">-</b> · 다운로드 <b id="dltot">-</b></p></header>
+<header><div class="xmas" id="xmas" hidden aria-hidden="true" title="Merry Christmas">
+<svg width="54" height="64" viewBox="0 0 54 64"><path d="M27 2l3.2 6.6 7.2 1-5.2 5 1.2 7.2L27 18.4l-6.4 3.4 1.2-7.2-5.2-5 7.2-1z" fill="#ffd84d"/><path d="M27 14L12 34h8L8 50h14L10 62h34L32 50h14L34 34h8z" fill="#1f7a4d"/><path d="M27 14L12 34h8L8 50h14L10 62h34L32 50h14L34 34h8z" fill="none" stroke="#3fae78" stroke-width="1"/><rect x="24" y="60" width="6" height="4" fill="#7a4b24"/>
+<circle class="l a" cx="24" cy="30" r="2.6"/><circle class="l b" cx="31" cy="38" r="2.6"/><circle class="l c" cx="19" cy="44" r="2.6"/><circle class="l a" cx="35" cy="50" r="2.6"/><circle class="l b" cx="24" cy="54" r="2.6"/><circle class="l c" cx="14" cy="57" r="2.2"/><circle class="l a" cx="40" cy="57" r="2.2"/></svg></div><h1>김영곤 자료방</h1><p class="en">(Gon's Archive)</p><p class="stat" id="stat" hidden>방문자 <b id="vis">-</b> · 다운로드 <b id="dltot">-</b></p></header>
 
 <style>
 .folder{border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -48,7 +55,7 @@ header .stat b{color:var(--ink);font-weight:500}
 .items{list-style:none;margin:0;padding:0}
 .item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:18px 20px 18px 36px;border-top:1px solid var(--line);position:relative}
 .item::before{content:"";position:absolute;left:30px;top:0;bottom:50%;border-left:2px solid var(--line);border-bottom:2px solid var(--line);width:10px;border-bottom-left-radius:6px}
-.app{width:44px;height:44px;border-radius:10px;background:var(--fold);display:grid;place-items:center;color:#fff;font:700 15px "IBM Plex Sans KR",sans-serif;margin-left:12px}
+.app{width:44px;height:44px;border-radius:10px;background:var(--fold);overflow:hidden;display:grid;place-items:center;color:#fff;font:700 15px "IBM Plex Sans KR",sans-serif;margin-left:12px}
 .item h3{font-size:19px;padding-left:12px}
 .ver{padding-left:12px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
 .ver b{color:var(--ink);font-weight:500}
@@ -75,6 +82,7 @@ header .stat b{color:var(--ink);font-weight:500}
 .sub .files{margin:0;padding:0 20px 18px 36px}
 .sub .empty2{padding:0 20px 18px 36px;color:var(--mute);font-size:15px}
 @media(max-width:560px){.sub>summary{padding-left:20px}.sub .files,.sub .empty2{padding-left:20px}}
+.app img{width:100%;height:100%;object-fit:cover;display:block}.app.lt{background:#fff;padding:3px}.app.lt img{object-fit:contain}
 </style>
 <details class="fold" id="greet">
   <summary><h2>개발자 인사말</h2><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
@@ -83,7 +91,8 @@ header .stat b{color:var(--ink);font-weight:500}
   <p>저는 20여 년 이상 항만 및 해안 분야의 설계 실무에 종사해 왔으며, 항만 및 해안기술사로서 현장에서 다양한 경험과 기술적 고민을 이어가고 있습니다.</p>
   <p>업무를 수행하다 보면 반복되는 작업이나 기존 프로그램만으로는 해결하기 어려운 불편함을 종종 경험하게 됩니다. 이러한 과정에서 조금이나마 업무에 도움이 될 수 있는 프로그램과 각종 자료를 직접 만들기 시작하였고, 혼자 활용하는 것에 그치기보다는 같은 분야에서 일하는 분들과 함께 나누면 좋겠다는 생각으로 본 자료실을 개설하게 되었습니다.</p>
   <p>이곳에 공개하는 모든 개발 자료와 소프트웨어는 원칙적으로 무료 제공을 기본으로 합니다. 다만, 자료와 프로그램을 임의로 가공하거나 수정하여 상업적 목적으로 무단 배포·판매·제공하는 행위는 금지하오니 이 점 양해하여 주시기 바랍니다.</p>
-  <p>아울러 소프트웨어 개발 과정에서 기존 프로그램의 기능과 사용 방식 등을 충분히 참고하고 벤치마킹하였으나, 관련 법적 라이선스 및 저작권을 침해하지 않는 범위에서 개발하였음을 말씀드립니다. 그럼에도 불구하고 저작권이나 라이선스 등과 관련하여 문제가 될 수 있는 사항을 발견하신다면 주저하지 마시고 연락해 주시기 바랍니다. 해당 내용을 확인한 후 문제가 있는 자료는 즉시 게시 중단 또는 삭제하도록 하겠습니다.</p>
+  <p>아울러 본 자료실의 소프트웨어는 공개된 기술 표준과 실무에서 통용되는 작업 흐름을 바탕으로 자체 개발하였습니다. 제3자의 지식재산권이나 라이선스를 침해하지 않도록 유의하였으나, 만약 권리 침해나 라이선스 관련 우려 사항을 발견하신다면 언제든지 연락해 주시기 바랍니다. 확인 후 즉시 게시 중단 또는 수정·삭제 조치를 취하겠습니다.</p>
+  <p>본 자료실에서 제공하는 프로그램과 자료는 실무자의 업무 편의를 돕기 위한 참고용 도구입니다. 실제 설계, 공사비 산정, 도면 검토 및 인허가 등에 적용할 경우 발생하는 최종 확인과 판단의 책임은 사용자에게 있으며, 자료 활용으로 인한 직·간접적 손해에 대해서는 책임을 지지 않음을 양해해 주시기 바랍니다.</p>
   <p>본 자료실에서 제공하는 프로그램과 자료가 모든 분의 업무를 완벽하게 해결해 드릴 수는 없겠지만, 업무 중 마주하는 작은 불편함을 해소하고 작업 시간을 조금이라도 줄이는 데 도움이 된다면 그것만으로도 충분히 보람을 느낄 것 같습니다.</p>
   <p>사용하시면서 불편한 점이나 수정이 필요한 사항, 추가되었으면 하는 기능과 개선 의견이 있다면 게시판을 통해 자유롭게 남겨주시기 바랍니다. 보내주신 의견은 향후 자료와 프로그램을 개선하는 데 소중히 활용하겠습니다.</p>
   <p>솔직히 이 자료실을 언제까지 운영할 수 있을지는 장담하기 어렵습니다. 다만 운영하는 동안만큼은 꾸준히 자료를 보완하고 새로운 프로그램을 개발하여 공유할 수 있도록 노력하겠습니다.</p>
@@ -209,6 +218,7 @@ header .stat b{color:var(--ink);font-weight:500}
 </div>
 <style>.copy-ft{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px;line-height:1.6}</style>
 
+<script>if(Date.now()<Date.parse('2027-01-01T00:00:00+09:00'))document.getElementById('xmas').hidden=false;</script>
 <script data-goatcounter="https://gons-archive.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 {
@@ -219,8 +229,9 @@ const getCount=async url=>{try{const r=await fetch(url);if(!r.ok)return null;ret
 const evCount=async key=>{let v=await getCount(GC+encodeURIComponent('download-'+key)+'.json');if(v==null)v=await getCount(GC+encodeURIComponent('/download-'+key)+'.json');return v;};
 const fileBtn=f=>f.url?`<a class="dl on" href="${esc(f.url)}"${f.newtab?' target="_blank" rel="noopener"':''} data-k="${esc(f.key)}" data-l="${esc(f.label)}">${esc(f.btn||'열기')}</a>`:f.file?`<a class="dl on" href="${esc(f.file)}" download data-k="${esc(f.key)}" data-l="${esc(f.label)}">다운로드</a>`:'<span class="dl" aria-disabled="true">준비 중</span>';
 const fileRow=f=>`<div class="frow"><span class="plat">${esc(f.label)}</span><span class="size">${esc(f.size||'')}</span><span class="cnt" data-k="${esc(f.key)}"></span>${fileBtn(f)}${f.guide?`<details class="guide"><summary>${esc(f.guideTitle||'설치 방법')}</summary><img src="${esc(f.guide)}" alt="${esc(f.label)} ${esc(f.guideTitle||'설치 방법')} 안내" loading="lazy"></details>`:''}</div>`;
+const ICONS={viewer:'img/app/viewer.png',direct:'img/app/direct.png',pdfdiet:'img/app/pdfdiet.png',harborsearch:'img/app/harbor.png'};
 const render=(list,ul,cnt)=>{
-  ul.innerHTML=list.map(x=>`<li class="item"><details class="sub"><summary><div class="app" aria-hidden="true">${esc(x.mark)}</div><div><h3>${esc(x.name)}</h3><div class="ver"><span>최신 버전 <b>${x.version?esc(x.version):'등록 전'}</b></span>${x.date?`<span>${esc(x.date)}</span>`:''}</div></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>${x.files.length?`<div class="files">${x.files.map(fileRow).join('')}</div>`:'<p class="empty2">아직 등록된 파일이 없습니다.</p>'}</details></li>`).join('');
+  ul.innerHTML=list.map(x=>`<li class="item"><details class="sub"><summary><div class="app${x.id==='pdfdiet'?' lt':''}" aria-hidden="true">${ICONS[x.id]?`<img src="${ICONS[x.id]}" alt="">`:esc(x.mark)}</div><div><h3>${esc(x.name)}</h3><div class="ver"><span>최신 버전 <b>${x.version?esc(x.version):'등록 전'}</b></span>${x.date?`<span>${esc(x.date)}</span>`:''}</div></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>${x.files.length?`<div class="files">${x.files.map(fileRow).join('')}</div>`:'<p class="empty2">아직 등록된 파일이 없습니다.</p>'}</details></li>`).join('');
   cnt.textContent=list.length+'개';
 };
 const stats=async list=>{
