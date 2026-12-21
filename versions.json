@@ -10,9 +10,11 @@
         {
           "key": "viewer-android",
           "label": "안드로이드",
-          "file": "files/GonsViewer-3.2.apk",
           "size": "3.4MB",
-          "guide": "img/viewer-android.jpg"
+          "guide": "img/viewer-android.jpg",
+          "url": "https://naver.me/5bCHERUW",
+          "btn": "다운로드",
+          "newtab": true
         },
         {
           "key": "viewer-pc",
