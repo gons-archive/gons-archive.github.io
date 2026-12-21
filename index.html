@@ -195,6 +195,11 @@ header .stat b{color:var(--ink);font-weight:500}
 .bd-btn{min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--fold);background:var(--fold);color:#fff}
 .bd-btn.more{background:var(--bg);color:var(--blue)}
 .bd-msg{font-size:14px;color:var(--mute);min-height:1.4em}
+.bd-acts{display:flex;gap:8px;margin-top:8px}
+.bd-act{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:14px}
+.bd-act.go{border-color:var(--fold);background:var(--fold);color:#fff}
+.bd-act.del{border-color:#c0394b;background:#c0394b;color:#fff}
+.bd-post .bd-form{margin-top:12px;padding-top:12px}
 .bd-note{font-size:13px;color:var(--mute);margin:0 0 12px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
@@ -213,6 +218,9 @@ header .stat b{color:var(--ink);font-weight:500}
         <input id="bd-name" maxlength="30" required>
         <label for="bd-text">내용 (1,000자 이내)</label>
         <textarea id="bd-text" required></textarea>
+        <label for="bd-pw">글 비밀번호 (4~20자, 나중에 수정·삭제할 때 필요)</label>
+        <input id="bd-pw" type="password" minlength="4" maxlength="20" autocomplete="new-password" required>
+        <p class="bd-note" style="margin:0">평소 쓰는 비밀번호는 넣지 마세요. 잊어버리면 찾을 수 없습니다.</p>
         <input class="hp" id="bd-hp" tabindex="-1" aria-hidden="true">
         <div class="bd-row"><span class="bd-count" id="bd-count">0 / 1000</span><button class="bd-btn" type="submit" id="bd-send">글 올리기</button></div>
         <p class="bd-msg" id="bd-msg" role="status"></p>
@@ -277,11 +285,38 @@ if(SB.url&&SB.key){
   const H={apikey:SB.key,Authorization:'Bearer '+SB.key};
   const PAGE=20;let off=0;
   const len=t=>[...t].length;
-  const item=p=>{const li=document.createElement('li');li.className='bd-post';const h=document.createElement('div');h.className='bd-head';const b=document.createElement('b');b.textContent=p.name;const t=document.createElement('time');t.textContent=new Date(p.created_at).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'});h.append(b,t);const d=document.createElement('p');d.className='bd-body';d.textContent=p.body;li.append(h,d);return li;};
+  const rpc=async(fn,arg)=>{const r=await fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(arg)});if(!r.ok)throw new Error(r.status);return r.json();};
+  const WHY={bad:'비밀번호가 맞지 않습니다.',locked:'비밀번호를 여러 번 틀려 잠겼습니다. 10분 뒤에 다시 해 주세요.',none:'이미 지워졌거나 수정할 수 없는 글입니다.'};
+  const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n;};
+  const panel=(p,li,mode)=>{
+    const old=li.querySelector('.bd-form');if(old){const same=old.dataset.mode===mode;old.remove();if(same)return;}
+    const f=el('form','bd-form');f.dataset.mode=mode;f.autocomplete='off';let ta=null;
+    if(mode==='edit'){ta=el('textarea');ta.value=p.body;ta.setAttribute('aria-label','고칠 내용');f.append(ta);}
+    else f.append(el('p','bd-note','이 글을 지울까요? 지운 글은 되살릴 수 없습니다.'));
+    const pw=el('input');pw.type='password';pw.maxLength=20;pw.autocomplete='off';pw.placeholder='글 비밀번호';pw.setAttribute('aria-label','글 비밀번호');
+    const row=el('div','bd-acts'),go=el('button','bd-act '+(ta?'go':'del'),ta?'저장':'삭제하기'),no=el('button','bd-act','취소'),m=el('p','bd-msg');
+    go.type='submit';no.type='button';m.setAttribute('role','status');no.addEventListener('click',()=>f.remove());
+    row.append(go,no);f.append(pw,row,m);
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const body=ta?ta.value.trim():'';
+      if(ta&&(!body||len(body)>1000)){m.textContent=body?'1,000자 이내로 줄여 주세요.':'내용을 입력해 주세요.';return;}
+      if(!pw.value){m.textContent='글 비밀번호를 입력해 주세요.';return;}
+      go.disabled=true;m.textContent='처리하는 중…';
+      try{
+        const r=ta?await rpc('post_update',{p_id:p.id,p_pw:pw.value,p_body:body}):await rpc('post_delete',{p_id:p.id,p_pw:pw.value});
+        if(r==='ok'){msg.textContent='';if(ta)li.replaceWith(item({...p,body,edited_at:new Date().toISOString()}));else load(true);return;}
+        m.textContent=WHY[r]||'처리하지 못했습니다.';pw.value='';
+      }catch(err){m.textContent='처리하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';}
+      go.disabled=false;
+    });
+    li.append(f);(ta||pw).focus();
+  };
+  const item=p=>{const li=document.createElement('li');li.className='bd-post';const h=document.createElement('div');h.className='bd-head';const b=document.createElement('b');b.textContent=p.name;const t=document.createElement('time');t.textContent=new Date(p.created_at).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'})+(p.edited_at?' (수정됨)':'');h.append(b,t);const d=document.createElement('p');d.className='bd-body';d.textContent=p.body;const a=el('div','bd-acts'),ed=el('button','bd-act','수정'),de=el('button','bd-act','삭제');ed.type=de.type='button';ed.addEventListener('click',()=>panel(p,li,'edit'));de.addEventListener('click',()=>panel(p,li,'del'));a.append(ed,de);li.append(h,d,a);return li;};
   const load=async(reset)=>{
     if(reset){off=0;L.textContent='';}
     try{
-      const r=await fetch(SB.url+'/rest/v1/posts?select=id,name,body,created_at&order=id.desc&limit='+PAGE+'&offset='+off,{headers:H});
+      const r=await fetch(SB.url+'/rest/v1/posts?select=id,name,body,created_at,edited_at&order=id.desc&limit='+PAGE+'&offset='+off,{headers:H});
       if(!r.ok)throw new Error(r.status);
       const rows=await r.json();
       rows.forEach(p=>L.append(item(p)));
@@ -294,17 +329,17 @@ if(SB.url&&SB.key){
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     if(document.getElementById('bd-hp').value)return;
-    const name=nm.value.trim(),body=txt.value.trim();
+    const name=nm.value.trim(),body=txt.value.trim(),pwI=document.getElementById('bd-pw'),pw=pwI.value;
     if(!name||!body){msg.textContent='이름과 내용을 입력해 주세요.';return;}
     if(len(name)>30||len(body)>1000){msg.textContent='글자 수를 줄여 주세요.';return;}
+    if(len(pw)<4||len(pw)>20){msg.textContent='글 비밀번호를 4~20자로 정해 주세요.';return;}
     let last=0;try{last=+localStorage.getItem('bd-last')||0;}catch(err){}
     if(Date.now()-last<30000){msg.textContent='잠시 뒤에 다시 올려 주세요. 연속 글쓰기는 30초 간격으로 제한됩니다.';return;}
     send.disabled=true;msg.textContent='올리는 중…';
     try{
-      const r=await fetch(SB.url+'/rest/v1/posts',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name,body})});
-      if(!r.ok)throw new Error(r.status);
+      if(await rpc('post_create',{p_name:name,p_body:body,p_pw:pw})!=='ok')throw new Error('create');
       try{localStorage.setItem('bd-last',String(Date.now()));}catch(err){}
-      txt.value='';cntEl.textContent='0 / 1000';msg.textContent='글을 올렸습니다.';load(true);
+      txt.value='';pwI.value='';cntEl.textContent='0 / 1000';msg.textContent='글을 올렸습니다.';load(true);
     }catch(err){msg.textContent='글을 올리지 못했습니다. 잠시 뒤 다시 시도해 주세요.';}
     finally{send.disabled=false;}
   });
