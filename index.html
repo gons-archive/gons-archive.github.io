@@ -32,7 +32,8 @@ header{position:relative}
 .xmas{position:absolute;right:2px;top:-4px}
 .xmas .l{animation:tw 1.6s ease-in-out infinite;transform-box:fill-box}
 .xmas .l.a{fill:#ff5d5d;animation-delay:0s}.xmas .l.b{fill:#ffe14d;animation-delay:.5s}.xmas .l.c{fill:#6cc7ff;animation-delay:1s}
-@keyframes tw{0%,100%{opacity:.25}50%{opacity:1;filter:drop-shadow(0 0 3px currentColor)}}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.xmas .l{animation:tw 2.4s ease-in-out infinite!important}}
 header h1{font-size:clamp(32px,5vw,48px)}
 header .en{margin:6px 0 0;font-size:clamp(27px,3.9vw,36px);color:var(--mute);font-family:"IBM Plex Sans KR",sans-serif}
 header .stat{margin:10px 0 0;font-size:14px;color:var(--mute)}
@@ -184,6 +185,7 @@ header .stat b{color:var(--ink);font-weight:500}
 <details class="fold" id="board">
   <summary><h2>사용자 게시판</h2><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
   <div class="body">
+    <p class="bd-note">문의·저작권 관련 연락은 이메일로 주세요: <a href="mailto:ygkim798@gmail.com" style="color:var(--blue)">ygkim798@gmail.com</a></p>
     <p class="bd-note">자유롭게 의견과 질문을 남겨 주세요. 글은 누구나 볼 수 있으니 개인정보나 비밀번호는 적지 마세요. 광고나 부적절한 글은 삭제될 수 있습니다.</p>
     <div id="bd-off" hidden><p>게시판을 준비하고 있습니다. 곧 열립니다.</p></div>
     <div id="bd-on" hidden>
