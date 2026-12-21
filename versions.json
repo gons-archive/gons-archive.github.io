@@ -4,21 +4,21 @@
       "id": "viewer",
       "name": "Gon's viewer",
       "mark": "V",
-      "version": "3.1",
-      "date": "2026.12.18",
+      "version": "3.2",
+      "date": "2026.12.22",
       "files": [
         {
           "key": "viewer-android",
           "label": "안드로이드",
-          "file": "files/GonsViewer-3.1.apk",
-          "size": "2.6MB",
+          "file": "files/GonsViewer-3.2.apk",
+          "size": "3.4MB",
           "guide": "img/viewer-android.jpg"
         },
         {
           "key": "viewer-pc",
           "label": "PC (Windows)",
-          "file": "files/GonsViewer-PC-3.1.zip",
-          "size": "5.5MB",
+          "file": "files/GonsViewer-PC-3.2.zip",
+          "size": "6.2MB",
           "guide": "img/viewer-pc.jpg"
         },
         {
@@ -34,7 +34,7 @@
         {
           "key": "viewer-manual",
           "label": "사용 설명서 (PDF)",
-          "url": "files/GonsViewer-Manual-3.1.pdf",
+          "url": "files/GonsViewer-Manual-3.2.pdf",
           "btn": "보기",
           "newtab": true,
           "size": "1.5MB"
