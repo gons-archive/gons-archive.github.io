@@ -137,6 +137,16 @@ header .stat b{color:var(--ink);font-weight:500}
   </button>
   <ul class="items" id="hb-items"></ul>
 </section>
+<!-- Gon's Playground: 새 폴더가 생겨도 자료 폴더 중 항상 맨 아래에 둔다. 목록은 versions.json의 playground -->
+<section class="folder" id="playground" data-open="false">
+  <button class="fhead" type="button" aria-expanded="false" aria-controls="pg-items">
+    <svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M2 5a3 3 0 0 1 3-3h8l3 4h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="var(--fold)"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="var(--blue)" opacity=".55"/></svg>
+    <h2>Gon's Playground</h2>
+    <span class="n" id="pcount"></span>
+    <svg class="chev" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <ul class="items" id="pg-items"></ul>
+</section>
 
 <style>
 .support{margin-top:28px;border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:grid;gap:14px}
@@ -271,9 +281,9 @@ const evCount=async key=>{let v=await getCount(GC+encodeURIComponent('download-'
 const fileBtn=f=>f.url?`<a class="dl on" href="${esc(f.url)}"${f.newtab?' target="_blank" rel="noopener"':''} data-k="${esc(f.key)}" data-l="${esc(f.label)}">${esc(f.btn||'열기')}</a>`:f.file?`<a class="dl on" href="${esc(f.file)}" download data-k="${esc(f.key)}" data-l="${esc(f.label)}">다운로드</a>`:'<span class="dl" aria-disabled="true">준비 중</span>';
 const fileRow=f=>`<div class="frow"><span class="plat">${esc(f.label)}</span><span class="size">${esc(f.size||'')}</span><span class="cnt" data-k="${esc(f.key)}"></span>${fileBtn(f)}${f.guide?`<details class="guide"><summary>${esc(f.guideTitle||'설치 방법')}</summary><img src="${esc(f.guide)}" alt="${esc(f.label)} ${esc(f.guideTitle||'설치 방법')} 안내" loading="lazy"></details>`:''}</div>`;
 const DESCS={"viewer": "광고 없는 통합 뷰어", "direct": "서버에 저장하지 않고 기기끼리 바로 보내는 파일 전송", "pdfdiet": "PDF 용량을 줄이고 큰 파일은 나눠 주는 프로그램", "harborsearch": "항만·어항 설계기준, 표준시방서, 전문시방서 통합 검색"};
-const ICONS={viewer:'img/app/viewer.png',direct:'img/app/direct.png',pdfdiet:'img/app/pdfdiet.png',harborsearch:'img/app/harbor.png',pumsem:'img/app/pumsem.png'};
+const ICONS={viewer:'img/app/viewer.png',direct:'img/app/direct.png',pdfdiet:'img/app/pdfdiet.png',harborsearch:'img/app/harbor.png',pumsem:'img/app/pumsem.png',lotto:'lotto/icon-192.png'};
 const render=(list,ul,cnt)=>{
-  ul.innerHTML=list.map(x=>`<li class="item"><details class="sub"><summary><div class="app${x.id==='pdfdiet'?' lt':''}" aria-hidden="true">${ICONS[x.id]?`<img src="${ICONS[x.id]}" alt="">`:esc(x.mark)}</div><div><h3>${esc(x.name)}</h3>${(x.desc||DESCS[x.id])?`<div class="desc">${esc(x.desc||DESCS[x.id])}</div>`:''}<div class="ver"><span>최신 버전 <b>${x.version?esc(x.version):'등록 전'}</b></span>${x.date?`<span>${esc(x.date)}</span>`:''}</div></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>${x.files.length?`<div class="files">${x.files.map(fileRow).join('')}</div>`:'<p class="empty2">아직 등록된 파일이 없습니다.</p>'}</details></li>`).join('');
+  ul.innerHTML=list.map(x=>`<li class="item"><details class="sub"><summary><div class="app${x.id==='pdfdiet'?' lt':''}" aria-hidden="true">${ICONS[x.id]?`<img src="${ICONS[x.id]}" alt="">`:esc(x.mark)}</div><div><h3>${esc(x.name)}</h3>${(x.desc||DESCS[x.id])?`<div class="desc">${esc(x.desc||DESCS[x.id])}</div>`:''}<div class="ver">${x.note?`<span>${esc(x.note)}</span>`:`<span>최신 버전 <b>${x.version?esc(x.version):'등록 전'}</b></span>`}${x.date?`<span>${esc(x.date)}</span>`:''}</div></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>${x.files.length?`<div class="files">${x.files.map(fileRow).join('')}</div>`:'<p class="empty2">아직 등록된 파일이 없습니다.</p>'}</details></li>`).join('');
   cnt.textContent=list.length+'개';
 };
 const stats=async list=>{
@@ -290,7 +300,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a.dl[data-k]');if(!a)return;
   try{window.goatcounter&&window.goatcounter.count({path:'download-'+a.dataset.k,title:'다운로드 '+a.dataset.k,event:true});}catch(err){}
 });
-fetch('versions.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const hb=d.harbor||[];render(d.software,document.getElementById('sw-items'),document.getElementById('count'));render(hb,document.getElementById('hb-items'),document.getElementById('hcount'));stats(d.software.concat(hb));}).catch(()=>{document.getElementById('sw-items').innerHTML='<li class="empty" style="padding:20px;color:var(--mute)">자료 목록을 불러오지 못했습니다. 새로고침해 보세요.</li>';});
+fetch('versions.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const hb=d.harbor||[],pg=d.playground||[];render(d.software,document.getElementById('sw-items'),document.getElementById('count'));render(hb,document.getElementById('hb-items'),document.getElementById('hcount'));render(pg,document.getElementById('pg-items'),document.getElementById('pcount'));stats(d.software.concat(hb,pg));}).catch(()=>{document.getElementById('sw-items').innerHTML='<li class="empty" style="padding:20px;color:var(--mute)">자료 목록을 불러오지 못했습니다. 새로고침해 보세요.</li>';});
 const SB={url:'https://agrbaoovsdhcglkjxxbs.supabase.co',key:'sb_publishable__UHej5elr36KpKyXPoXU4Q_6hSGY60W'};
 const bdOff=document.getElementById('bd-off'),bdOn=document.getElementById('bd-on');
 if(SB.url&&SB.key){
