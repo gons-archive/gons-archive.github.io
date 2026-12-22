@@ -1,5 +1,5 @@
 // 인터넷이 있으면 항상 최신판을 받고, 없으면 마지막으로 받은 것을 보여 준다
-const C='lotto-v1',FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const C='lotto-v2',FILES=['./index.html'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('lotto-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

@@ -1,12 +1,12 @@
 {
- "name": "로또 번호 생성기",
- "short_name": "로또 번호",
+ "name": "복권 번호 뽑기",
+ "short_name": "복권 번호",
  "lang": "ko",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#c8321f",
- "theme_color": "#c8321f",
+ "background_color": "#5b3fc4",
+ "theme_color": "#5b3fc4",
  "icons": [
   {
    "src": "icon-192.png",

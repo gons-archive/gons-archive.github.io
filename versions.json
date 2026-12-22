@@ -194,16 +194,16 @@
   ],
   "playground": [
     {
-      "id": "lotto",
-      "name": "로또 번호 생성기",
-      "mark": "L",
-      "note": "매주 토요일 밤 당첨번호 업데이트",
-      "desc": "공 45개가 굴러다니는 추첨기로 뽑는 재미용 5게임",
+      "id": "bokgwon",
+      "name": "복권 번호 뽑기",
+      "mark": "복",
+      "note": "매주 토요일 밤 번호 업데이트",
+      "desc": "공 45개로 뽑는 단순 재미용 놀이 (실제 로또 추첨과 무관)",
       "files": [
         {
           "key": "lotto-web",
           "label": "열기",
-          "url": "lotto/",
+          "url": "bokgwon/",
           "btn": "열기",
           "newtab": true,
           "size": "PC·안드로이드·아이폰 공용"
