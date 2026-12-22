@@ -195,6 +195,7 @@ header .stat b{color:var(--ink);font-weight:500}
 .bd-btn{min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--fold);background:var(--fold);color:#fff}
 .bd-btn.more{background:var(--bg);color:var(--blue)}
 .bd-msg{font-size:14px;color:var(--mute);min-height:1.4em}
+.bd-post.pin{border-color:#d9a93a;background:#1a2f55}.bd-pin{display:inline-block;margin-right:8px;padding:1px 9px;border-radius:999px;background:#ffd057;color:#2b1f00;font-size:13px;font-weight:700}
 .bd-acts{display:flex;gap:8px;margin-top:8px}
 .bd-act{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:14px}
 .bd-act.go{border-color:var(--fold);background:var(--fold);color:#fff}
@@ -312,14 +313,17 @@ if(SB.url&&SB.key){
     });
     li.append(f);(ta||pw).focus();
   };
-  const item=p=>{const li=document.createElement('li');li.className='bd-post';const h=document.createElement('div');h.className='bd-head';const b=document.createElement('b');b.textContent=p.name;const t=document.createElement('time');t.textContent=new Date(p.created_at).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'})+(p.edited_at?' (수정됨)':'');h.append(b,t);const d=document.createElement('p');d.className='bd-body';d.textContent=p.body;const a=el('div','bd-acts'),ed=el('button','bd-act','수정'),de=el('button','bd-act','삭제');ed.type=de.type='button';ed.addEventListener('click',()=>panel(p,li,'edit'));de.addEventListener('click',()=>panel(p,li,'del'));a.append(ed,de);li.append(h,d,a);return li;};
+  const item=p=>{const li=document.createElement('li');li.className='bd-post'+(p.pinned?' pin':'');const h=document.createElement('div');h.className='bd-head';const b=document.createElement('b');b.textContent=p.name;if(p.pinned)b.prepend(el('span','bd-pin','공지'));const t=document.createElement('time');t.textContent=new Date(p.created_at).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'})+(p.edited_at?' (수정됨)':'');h.append(b,t);const d=document.createElement('p');d.className='bd-body';d.textContent=p.body;const a=el('div','bd-acts'),ed=el('button','bd-act','수정'),de=el('button','bd-act','삭제');ed.type=de.type='button';ed.addEventListener('click',()=>panel(p,li,'edit'));de.addEventListener('click',()=>panel(p,li,'del'));a.append(ed,de);li.append(h,d,a);return li;};
   const load=async(reset)=>{
-    if(reset){off=0;L.textContent='';}
+    
     try{
-      const r=await fetch(SB.url+'/rest/v1/posts?select=id,name,body,created_at,edited_at&order=id.desc&limit='+PAGE+'&offset='+off,{headers:H});
+      let pins=[];
+      if(reset){off=0;try{const q=await fetch(SB.url+'/rest/v1/posts?select=*&pinned=is.true&order=id.desc',{headers:H});if(q.ok)pins=await q.json();}catch(e){}}
+      const r=await fetch(SB.url+'/rest/v1/posts?select=*&order=id.desc&limit='+PAGE+'&offset='+off,{headers:H});
       if(!r.ok)throw new Error(r.status);
       const rows=await r.json();
-      rows.forEach(p=>L.append(item(p)));
+      if(reset){L.textContent='';pins.forEach(p=>L.append(item(p)));}
+      rows.forEach(p=>{if(!p.pinned)L.append(item(p));});
       off+=rows.length;more.hidden=rows.length<PAGE;
       if(!L.children.length){const e=document.createElement('li');e.className='bd-note';e.textContent='아직 글이 없습니다. 첫 글을 남겨 보세요.';L.append(e);}
     }catch(e){msg.textContent='글 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 보세요.';}
