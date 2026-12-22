@@ -103,18 +103,20 @@
         {
           "key": "pdfdiet-pc",
           "label": "PC (Windows)",
-          "file": "files/PDFDiet-PC-2.0.exe",
           "size": "5.4MB",
           "guide": "img/pdfdiet-pc.jpg",
-          "guideTitle": "실행 방법"
+          "guideTitle": "실행 방법",
+          "url": "https://naver.me/G8fAHPFZ",
+          "btn": "다운로드",
+          "newtab": true
         },
         {
           "key": "pdfdiet-manual",
           "label": "사용 설명서 (PDF)",
-          "url": "files/PDFDiet-Manual-2.0.pdf",
+          "url": "files/PDFDiet-Manual.pdf",
           "btn": "보기",
           "newtab": true,
-          "size": "0.7MB"
+          "size": "1.3MB"
         }
       ],
       "desc": "PDF 용량을 줄이고 큰 파일은 나눠 주는 프로그램"
