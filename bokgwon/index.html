@@ -14,13 +14,13 @@ window.LOTTO_UPDATES=[
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="복권 번호">
-<meta name="theme-color" content="#5b3fc4">
+<meta name="theme-color" content="#c8321f">
 <meta property="og:title" content="복권 번호 뽑기">
 <meta property="og:description" content="공 45개가 굴러다니는 기계로 뽑는 5게임. 실제 복권과 관계없는 재미용 놀이입니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--field:light-dark(#5b3fc4,#251857);--bg:light-dark(#fff,#130e26);--ink:light-dark(#1b1530,#ece8fb);--mut:light-dark(#5d5674,#b3aad0);--line:light-dark(#dcd5f0,#382d63);--soft:light-dark(#f2effc,#1f1740);--red:light-dark(#5b3fc4,#b7a2ff);--key:light-dark(#1b1530,#ece8fb);--keyt:light-dark(#fff,#130e26)}
+:root{color-scheme:light dark;--field:light-dark(#c8321f,#4b130c);--bg:light-dark(#fff,#1e0d0a);--ink:light-dark(#1f1412,#f8e9e5);--mut:light-dark(#6d5954,#c5a9a2);--line:light-dark(#e6d3ce,#4d2a23);--soft:light-dark(#fdeeea,#2f1712);--red:light-dark(#c8321f,#ff8770);--key:light-dark(#1f1412,#f8e9e5);--keyt:light-dark(#fff,#1e0d0a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
@@ -43,21 +43,31 @@ button:disabled{opacity:.5;cursor:default}
 .top{background:var(--field);color:#fff;padding-bottom:14px}
 .head{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
 .head p{font-size:16px}
-#due{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:#fff;color:#1b1530;padding:10px 14px;border-radius:6px;margin-bottom:14px}
-#due button{background:#1b1530;color:#fff}
+#due{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:#fff;color:#1f1412;padding:10px 14px;border-radius:6px;margin-bottom:14px}
+#due button{background:#1f1412;color:#fff}
 .off{font-size:15px;font-weight:700;margin:-10px 0 16px}
-.slip{background:var(--bg);color:var(--ink);padding:6px 14px 12px;border-radius:18px;align-self:start}
-.g{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.g>b{font:400 20px/1.2 "Do Hyeon","Apple SD Gothic Neo",sans-serif}
-.g button{min-height:44px;padding:0 14px;font-size:14px}.g button[aria-pressed=true]{background:var(--key);color:var(--keyt)}
-.nums{grid-column:1/-1;grid-row:2;display:flex;gap:8px}
-.nums .ball{width:40px;height:40px;font-size:17px}.nums .no{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--mut)}
-.nums .in{animation:pop .28s both;animation-delay:calc(var(--d)*45ms)}
-@keyframes pop{from{transform:scale(.3);opacity:0}}
-.info{font-size:14px;color:var(--mut);padding-top:10px}
+/* 우리만의 종이: 크림색 모눈종이에 동그란 스티커를 붙인 모양. 종이라서 두 테마에서 색이 같다 */
+.slip{--pi:#1f1412;--pm:#b9301d;--pl:#efb9ae;color:var(--pi);padding:20px 14px 30px;align-self:start;
+ background:linear-gradient(#c8321f0f 1px,transparent 1px) 0 0/100% 18px,linear-gradient(90deg,#c8321f0f 1px,transparent 1px) 0 0/18px 100%,#fffaf0;
+ --z:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;-webkit-mask:var(--z);mask:var(--z)}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:2px dashed #d9432e}
+.sh b{color:#c8321f;font:400 26px/1.15 "Do Hyeon","Apple SD Gothic Neo",sans-serif;display:block}.sh span{font-size:14px;color:var(--pm)}
+.stamp{flex:none;transform:rotate(-7deg);border:2.5px solid #1f1412;color:#1f1412;border-radius:10px;padding:5px 10px;font:400 17px/1.2 "Do Hyeon","Apple SD Gothic Neo",sans-serif;text-align:center}
+.g{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:12px 0;border-bottom:2px dashed var(--pl)}
+.g>b{font:400 21px/1.2 "Do Hyeon","Apple SD Gothic Neo",sans-serif;justify-self:start;background:#d9432e;color:#fff;padding:5px 22px 5px 14px;margin-left:-14px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%)}
+.g button{min-height:44px;padding:0 14px;font-size:14px;background:#fbe3dc;color:var(--pi)}.g button[aria-pressed=true]{background:var(--pi);color:#fff}
+.cells{grid-column:1/-1;display:grid;grid-template-columns:repeat(9,1fr);gap:4px 2px;justify-items:center}
+.cells i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;font-size:14px;color:var(--pm);font-variant-numeric:tabular-nums;border-radius:50%}
+.cells i.on{color:#1f1412;font-weight:700;font-size:16px;transform:rotate(var(--r));box-shadow:0 2px 3px #1f141240,inset 0 0 0 2px #ffffffa0}
+.cells i.in{animation:stick .3s both;animation-delay:calc(var(--d)*45ms)}
+@keyframes stick{from{transform:rotate(var(--r)) scale(1.7);opacity:0}}
+.nums{grid-column:1/-1;display:flex;gap:6px 14px;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.nums .ball{all:unset}.nums .no{color:#d9a79d}
+.info{font-size:14px;color:var(--pm);padding-top:12px}
+@media(min-width:700px){.slip{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;padding-inline:20px}.sh{grid-column:1/-1}.info{align-self:center;text-align:center;font-size:16px;padding:20px}}
 .act{position:sticky;bottom:0;z-index:2;background:var(--field);margin-inline:-16px;padding:14px 16px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
 .act button{background:#ffffff26;color:#fff;padding:0 8px}
-.act button.k{background:#fff;color:#45309c;font-size:18px;min-height:52px}
+.act button.k{background:#fff;color:#a62a18;font-size:18px;min-height:52px}
 #msg{grid-column:1/-1;color:#fff;font-size:15px;line-height:1.4;white-space:pre-line}#msg:empty{display:none}
 .show{display:grid;gap:14px}
 #stage{position:relative;scroll-margin-top:8px;display:flex;flex-direction:column}
@@ -66,14 +76,14 @@ button:disabled{opacity:.5;cursor:default}
 #cap{font:400 21px/1.2 "Do Hyeon","Apple SD Gothic Neo",sans-serif}
 .seg{display:flex;border-radius:6px;overflow:hidden;background:#ffffff26}
 .seg button{background:none;border-radius:0;color:#fff;font-size:15px;padding:0 13px}
-.seg button[aria-pressed=true]{background:#fff;color:#45309c;font-weight:700}
+.seg button[aria-pressed=true]{background:#fff;color:#a62a18;font-weight:700}
 .tog{position:absolute;left:0;top:0;display:grid;gap:8px}
 .tog button{width:52px;height:56px;padding:0;background:#ffffff26;color:#fff;font-size:13px;line-height:1.2;display:grid;place-content:center;justify-items:center;gap:1px}
 .tog svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tog button[aria-pressed=true]{background:#fff;color:#45309c}
+.tog button[aria-pressed=true]{background:#fff;color:#a62a18}
 .tog button[aria-pressed=true] .x,.tog button[aria-pressed=false] .o{display:none}
 @media(min-width:640px){#cv{height:390px}}
-@media(min-width:1080px){.show{grid-template-columns:minmax(0,1fr) 420px;gap:0 36px}#stage{grid-area:1/2}.show .slip{grid-area:1/1}#cv{flex:1;height:auto;min-height:480px}.act{grid-template-columns:320px 160px 160px}}
+@media(min-width:1080px){.show{grid-template-columns:minmax(0,1fr) 420px;gap:0 36px}#stage{grid-area:1/2}.show .slip{grid-area:1/1}#stage{align-self:start}#cv{height:560px}.act{grid-template-columns:320px 160px 160px}}
 </style>
 <section class="band top">
   <div class="head"><h1>복권 번호 뽑기</h1><p id="when"></p></div>
@@ -94,11 +104,11 @@ button:disabled{opacity:.5;cursor:default}
 </section>
 
 <style>
-.fun{background:#6fe0cb;color:#1b1530;display:grid;gap:18px 56px}
+.fun{background:#ffc76b;color:#1f1412;display:grid;gap:18px 56px}
 .fun h2{font-size:clamp(28px,5vw,44px);margin-bottom:10px}
 .fun p{max-width:38em}
 .fun .up b{display:block;font:400 24px/1.25 "Do Hyeon","Apple SD Gothic Neo",sans-serif}
-.fun .up,.fun .note{border-top:2px solid #1b1530;padding-top:14px}.fun .note b{display:block;font:400 24px/1.25 "Do Hyeon","Apple SD Gothic Neo",sans-serif;margin-bottom:6px}.fun .note p+p{margin-top:8px}
+.fun .up,.fun .note{border-top:2px solid #1f1412;padding-top:14px}.fun .note b{display:block;font:400 24px/1.25 "Do Hyeon","Apple SD Gothic Neo",sans-serif;margin-bottom:6px}.fun .note p+p{margin-top:8px}
 @media(min-width:900px){.fun{grid-template-columns:1fr 1fr}.fun>:first-child{grid-column:1/-1}}
 </style>
 <section class="band fun">
@@ -134,7 +144,7 @@ button:disabled{opacity:.5;cursor:default}
 .draw{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--line)}
 .draw .r{width:112px;font-weight:700;line-height:1.3}.draw .r small{display:block;font-weight:400;color:var(--mut);font-size:13px}
 .balls{display:flex;gap:4px;align-items:center}
-.ball{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#1b1530;font-variant-numeric:tabular-nums}
+.ball{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#1f1412;font-variant-numeric:tabular-nums}
 .c0{background:#ff9f5f}.c1{background:#5fd6c0}.c2{background:#c5a5ff}.c3{background:#ff9ecb}.c4{background:#e6c79a}
 .draw button{padding:0 12px;font-size:14px;margin-left:auto}
 </style>
@@ -160,7 +170,7 @@ button:disabled{opacity:.5;cursor:default}
 .soft{background:var(--soft)}
 .rule{display:grid;grid-template-columns:1fr 56px;gap:4px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;min-height:56px}
 .rule b{display:block;font-weight:700;line-height:1.35}.rule span{font-size:14px;color:var(--mut);display:block}
-.rule input{appearance:none;width:52px;height:30px;border-radius:15px;background:light-dark(#a49cbd,#534683);margin:0;position:relative;cursor:pointer;transition:background .15s}
+.rule input{appearance:none;width:52px;height:30px;border-radius:15px;background:light-dark(#b9a29c,#6b463e);margin:0;position:relative;cursor:pointer;transition:background .15s}
 .rule input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
 .rule input:checked{background:var(--red)}.rule input:checked::after{transform:translateX(22px)}
 #board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}
@@ -296,11 +306,13 @@ const guest=()=>document.body.classList.contains('guest');
 const role=own=>{S.own=own;save();document.body.classList.toggle('guest',!own)};
 const say=t=>$('msg').textContent=t;
 const ball=(n,no)=>`<span class="ball ${no?'no':'c'+((n-1)/10|0)}">${n}</span>`;
+const tilt=(n,i)=>(n*7+i*5)%19-9; // 스티커를 손으로 붙인 듯 살짝 기울인다
 function slip(only,still){
   const r=S.forRound,all=S.lock.filter(Boolean).length===5,off=run?'disabled':'';
   $('slip').innerHTML=S.games.map((g,i)=>{const wait=run?.todo.includes(i),anim=!still&&!run&&(only===undefined||only===i);
-    return `<div class="g"><b>${L[i]}게임</b><div class="nums" id="g${i}" aria-label="${L[i]}게임 ${wait?'뽑는 중':g.join(', ')}">${g.map((n,k)=>wait?'<span class="ball no">–</span>':`<span class="ball c${(n-1)/10|0}${anim?' in':''}" style="--d:${k+i*2}">${n}</span>`).join('')}</div><button data-lock="${i}" aria-pressed="${!!S.lock[i]}" ${off}>${S.lock[i]?'잠김':'잠금'}</button><button data-one="${i}" ${S.lock[i]?'disabled':off}>다시</button></div>`}).join('')
+    return `<div class="g"><b>${L[i]}게임</b><button data-lock="${i}" aria-pressed="${!!S.lock[i]}" ${off}>${S.lock[i]?'잠김':'잠금'}</button><button data-one="${i}" ${S.lock[i]?'disabled':off}>다시</button><div class="cells" aria-hidden="true">${ALL.map(n=>{const k=wait?-1:g.indexOf(n);return`<i data-c="${i}-${n}" style="--r:${tilt(n,i)}deg;--d:${k+i*2}" class="${k<0?'':`on c${(n-1)/10|0}${anim?' in':''}`}">${n}</i>`}).join('')}</div><div class="nums" id="g${i}" role="img" aria-label="${L[i]}게임 ${wait?'뽑는 중':g.join(', ')}">${g.map(n=>`<span class="ball ${wait?'no':''}">${wait?'–':n}</span>`).join('')}</div></div>`}).join('')
   +'<p class="info">재미로 뽑은 번호입니다. 복권이 아니며, 어디에서도 쓸 수 없습니다.</p>';
+  $('slip').insertAdjacentHTML('afterbegin',`<div class="sh"><div><b>재미로 보는 복권용지</b><span>5게임 · 값은 0원</span></div><div class="stamp">재미용<br>구매 불가</div></div>`);
   $('roll').disabled=all&&!run;$('roll').textContent=run?'결과 바로 보기':'새로 뽑기';$('copy').disabled=$('keep').disabled=!!run;
   if(!run)$('cap').textContent=`${r}회 5게임`;
 }
@@ -314,7 +326,7 @@ function rest(){
   $('draws').innerHTML=ds.slice(0,shown).map(d=>`<div class="draw"><div class="r">${d.round}회<small>${fmt(d.round)}</small></div><div class="balls">${d.nums.map(n=>ball(n)).join('')}<span>+</span>${ball(d.bonus)}</div>${S.draws[d.round]?`<button data-del="${d.round}">삭제</button>`:''}</div>`).join('');
   $('more').hidden=shown>=ds.length;
   $('rules').innerHTML=RULES.map(r=>`<label class="rule"><span style="color:inherit"><b>${r.t()}</b><span>${r.d()}</span></span><input type="checkbox" role="switch" id="r-${r.id}" ${S.off.includes(r.id)?'':'checked'}></label>`).join('');
-  $('boardT').textContent=`번호를 누를 때마다 고정, 제외, 해제로 바뀝니다. 아래 작은 숫자는 1~${ds[0].round}회 출현 횟수(보너스 포함)이고, 보라색 번호는 최다 번호입니다.`;
+  $('boardT').textContent=`번호를 누를 때마다 고정, 제외, 해제로 바뀝니다. 아래 작은 숫자는 1~${ds[0].round}회 출현 횟수(보너스 포함)이고, 빨간 번호는 최다 번호입니다.`;
   $('board').innerHTML=ALL.map(n=>{const k=S.mark[n];return`<button data-n="${n}" class="${k||(hot.includes(n)?'hot':'')}" aria-label="${n}번 ${c[n-1]}회 ${k==='fix'?'고정':k==='out'?'제외':''}">${n}<small>${c[n-1]}</small></button>`}).join('');
   const f=ALL.filter(n=>S.mark[n]==='fix'),o=ALL.filter(n=>S.mark[n]==='out');
   $('cnt').textContent=[f.length&&`고정 ${f.join(', ')}`,o.length&&`제외 ${o.length}개`].filter(Boolean).join(' · ');
@@ -459,7 +471,8 @@ function next(){
 }
 function show(n){
   const{i,got}=run;got.push(n);
-  const done=got.length===6,l=done?S.games[i]:got,e=$('g'+i);if(e)[...e.children].forEach((x,k)=>{x.textContent=l[k]??'–';x.className='ball '+(l[k]?'c'+((l[k]-1)/10|0):'no')});
+  const c=document.querySelector(`[data-c="${i}-${n}"]`);if(c){c.style.setProperty('--d',0);c.className=`on in c${(n-1)/10|0}`}
+  const done=got.length===6,l=done?S.games[i]:got,e=$('g'+i);if(e)[...e.children].forEach((x,k)=>{x.textContent=l[k]??'–';x.className='ball '+(l[k]?'':'no')});
   $('cap').textContent=`${L[i]}게임 ${done?'완료':got.length+'번째'}`;
 }
 function finish(){if(!run)return;
@@ -477,24 +490,24 @@ function direct(dt){
   if(r.got.length===6){r.end=(r.end||0)+dt*sp;if(r.end>.85){r.end=0;r.todo.shift();r.todo.length?next():finish()}}
 }
 function draw(){
-  if(!G)return;const{d,W,H,R,x,y,s,ry,hx,p,len,br}=G,c=cx,INK='#1b1530',box=(a,b,w,h,q,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(a,b,w,h,q);c.fill()};
+  if(!G)return;const{d,W,H,R,x,y,s,ry,hx,p,len,br}=G,c=cx,INK='#1f1412',box=(a,b,w,h,q,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(a,b,w,h,q);c.fill()};
   c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);
   const pr=R*BR,put=(b,X,Y,z,big)=>{const s=pic(b,big||z),o=z*s.e.width/(s.e.width-2);c.drawImage(s.e,X-o,Y-o,2*o,2*o)};
   // 받침대
   c.fillStyle='#0003';c.beginPath();c.ellipse(x,H-5,hx+34,5,0,0,7);c.fill();
   box(x-hx-16,H-16,46,11,3,INK);box(x+hx-30,H-16,46,11,3,INK);
-  c.fillStyle='#fdfcff';c.beginPath();c.moveTo(x-R*.5,y+R*.8);c.lineTo(x+R*.5,y+R*.8);c.lineTo(x+hx+8,ry-26);c.lineTo(x-hx-8,ry-26);c.fill();
-  box(x-hx-22,ry-28,2*hx+44,H-ry+14,10,'#fdfcff');box(x-hx-22,H-24,2*hx+44,10,[0,0,10,10],'#d3cbe8');
+  c.fillStyle='#fffdfa';c.beginPath();c.moveTo(x-R*.5,y+R*.8);c.lineTo(x+R*.5,y+R*.8);c.lineTo(x+hx+8,ry-26);c.lineTo(x-hx-8,ry-26);c.fill();
+  box(x-hx-22,ry-28,2*hx+44,H-ry+14,10,'#fffdfa');box(x-hx-22,H-24,2*hx+44,10,[0,0,10,10],'#e2cfc8');
   // 통 뒤쪽
-  let g=c.createRadialGradient(x-R*.3,y-R*.4,R*.1,x,y,R);g.addColorStop(0,'#f8f5ff');g.addColorStop(.7,'#ddd3f6');g.addColorStop(1,'#a996dd');
+  let g=c.createRadialGradient(x-R*.3,y-R*.4,R*.1,x,y,R);g.addColorStop(0,'#fff5f2');g.addColorStop(.7,'#f3d3cb');g.addColorStop(1,'#d9a094');
   c.fillStyle=g;c.beginPath();c.arc(x,y,R,0,7);c.fill();
-  c.fillStyle='#1b153022';c.beginPath();c.ellipse(x,y+R*.93,R*.3,R*.05,0,0,7);c.fill();
+  c.fillStyle='#1f141222';c.beginPath();c.ellipse(x,y+R*.93,R*.3,R*.05,0,0,7);c.fill();
   // 관 뒤쪽
   const tube=()=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q))};
-  c.lineJoin='round';c.lineCap='butt';tube();c.lineWidth=pr*2+9;c.strokeStyle='#fdfcff';c.stroke();tube();c.lineWidth=pr*2+5;c.strokeStyle='#c3b3ec';c.stroke();
+  c.lineJoin='round';c.lineCap='butt';tube();c.lineWidth=pr*2+9;c.strokeStyle='#fffdfa';c.stroke();tube();c.lineWidth=pr*2+5;c.strokeStyle='#e9b9ae';c.stroke();
   // 받는 홈
   box(x-hx,ry-br-3,2*hx+pr+4,2*br+6,br+3,INK);
-  for(let i=0;i<6;i++){c.fillStyle='#3a2f63';c.beginPath();c.arc(x-hx+6+s*(i+.5),ry,br*.8,0,7);c.fill()}
+  for(let i=0;i<6;i++){c.fillStyle='#47302b';c.beginPath();c.arc(x-hx+6+s*(i+.5),ry,br*.8,0,7);c.fill()}
   for(const b of balls)if(b.st<2)put(b,x+b.x*R,y+b.y*R,pr);
   const all=len[len.length-1];
   for(const b of balls){
@@ -504,9 +517,9 @@ function draw(){
   }
   // 앞쪽 유리
   tube();c.lineWidth=Math.max(2,pr*.3);c.strokeStyle='#ffffff80';c.save();c.translate(-pr*.45,-pr*.2);c.stroke();c.restore();
-  c.lineWidth=Math.max(3,R*.025);c.strokeStyle='#fdfcff';c.beginPath();c.arc(x,y,R,0,7);c.stroke();
+  c.lineWidth=Math.max(3,R*.025);c.strokeStyle='#fffdfa';c.beginPath();c.arc(x,y,R,0,7);c.stroke();
   c.lineCap='round';c.lineWidth=R*.05;c.strokeStyle='#ffffffb0';c.beginPath();c.arc(x,y,R*.88,3.5,4.25);c.stroke();c.beginPath();c.arc(x,y,R*.88,4.4,4.5);c.stroke();
-  box(x-R*.3,y+R*.93,R*.6,R*.09+4,4,'#6fe0cb');box(x-pr*1.7,y-R*1.05,pr*3.4,R*.09,3,'#6fe0cb');
+  box(x-R*.3,y+R*.93,R*.6,R*.09+4,4,'#ffc76b');box(x-pr*1.7,y-R*1.05,pr*3.4,R*.09,3,'#ffc76b');
 }
 function frame(t){
   const dt=Math.min(.04,(t-then)/1000||.016);then=t;awake-=dt;
