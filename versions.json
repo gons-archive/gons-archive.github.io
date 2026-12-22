@@ -12,16 +12,18 @@
           "label": "안드로이드",
           "size": "3.4MB",
           "guide": "img/viewer-android.jpg",
-          "url": "https://naver.me/5bCHERUW",
+          "url": "https://naver.me/5MvkeMRT",
           "btn": "다운로드",
           "newtab": true
         },
         {
           "key": "viewer-pc",
           "label": "PC (Windows)",
-          "file": "files/GonsViewer-PC-3.2.zip",
           "size": "6.2MB",
-          "guide": "img/viewer-pc.jpg"
+          "guide": "img/viewer-pc.jpg",
+          "url": "https://naver.me/5o0GdYLg",
+          "btn": "다운로드",
+          "newtab": true
         },
         {
           "key": "viewer-iphone",
