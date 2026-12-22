@@ -201,6 +201,7 @@ button:disabled{opacity:.5;cursor:default}
 
 <section class="band wide">
   <h2>보관한 번호</h2>
+  <p id="priv" style="font-weight:700;margin-bottom:6px"></p>
   <p class="mut" id="keptT"></p>
   <div id="kept" style="margin-top:12px"></div>
 </section>
@@ -591,7 +592,7 @@ $('slip').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+(
   else{roll(i,true);document.querySelector(`[data-one="${i}"]`)?.focus({preventScroll:true})}};
 $('copy').onclick=async()=>{const t=`로또 ${S.forRound}회\n`+S.games.map((g,i)=>`${L[i]}  ${g.join(', ')}`).join('\n');try{await navigator.clipboard.writeText(t);say('5게임을 복사했습니다.')}catch{say(t)}};
 $('keep').onclick=()=>{const k=JSON.stringify(S.games);if(Object.values(S.sheets).some(s=>s.round===S.forRound&&JSON.stringify(s.games)===k))return say('이미 보관한 번호입니다.');
-  const at=Date.now();put('sheets',`s${S.forRound}-${at}`,{round:S.forRound,at,games:S.games.map(g=>g.slice())});kept();say(`${S.forRound}회 번호로 보관했습니다.`)};
+  const at=Date.now();put('sheets',`s${S.forRound}-${at}`,{round:S.forRound,at,games:S.games.map(g=>g.slice())});kept();say(`${S.forRound}회 번호로 보관했습니다. ${SITE?'이 기기에만 저장되고 운영자에게는 기록이 남지 않습니다.':'나만 볼 수 있습니다.'}`)};
 $('goForm').onclick=()=>{$('weekly').scrollIntoView();$('n0').focus({preventScroll:true})};
 $('more').onclick=()=>{shown+=10;rest()};
 $('draws').onclick=e=>{const r=e.target.dataset.del;if(!r)return;const d=S.draws[r];put('draws',r,null);S.draft={touched:1,round:r,n:[...d.nums,d.bonus].map(String)};save();fresh();form();$('fmsg').textContent=`${r}회를 지웠습니다. 되돌리려면 저장을 누르세요.`};
@@ -612,6 +613,7 @@ function start(hot){
   let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch{}
   Object.assign(S,old||{},hot?.S||{});
   const drawn=S.games.length===5&&S.forRound===target();
+  $('priv').textContent=SITE?'보관해도 운영자에게는 기록이 남지 않고, 다른 사람에게 공유되지 않습니다. 지금 쓰는 기기의 브라우저에만 저장되니, 함께 쓰는 PC에서는 다음 사람이 볼 수 있습니다.':'보관한 번호는 내 Claude 계정의 개인 공간에 저장되며 다른 사람에게 공유되지 않습니다.';
   role(SITE?false:window.claude?.use?S.own:true);fresh();if(drawn)slip();togs();form();status();seg();size();wake(2.6);connect();
 }
 const h=window.claude?.hot;h?.snapshot?.(()=>({S}));
