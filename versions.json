@@ -149,10 +149,10 @@
         {
           "key": "harbor-manual",
           "label": "사용 설명서 (PDF)",
-          "url": "files/HarborCodeSearch-Manual-1.02.pdf",
+          "url": "files/HarborCodeSearch-Manual.pdf",
           "btn": "보기",
           "newtab": true,
-          "size": "1.3MB"
+          "size": "0.8MB"
         }
       ],
       "desc": "항만·어항 설계기준, 표준시방서, 전문시방서 통합 검색"
