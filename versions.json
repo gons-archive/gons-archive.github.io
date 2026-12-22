@@ -56,17 +56,21 @@
         {
           "key": "direct-android",
           "label": "안드로이드",
-          "file": "files/GonsDirect-3.3.apk",
           "size": "152KB",
-          "guide": "img/direct-android.jpg"
+          "guide": "img/direct-android.jpg",
+          "url": "https://naver.me/G1p3VKtv",
+          "btn": "다운로드",
+          "newtab": true
         },
         {
           "key": "direct-pc",
           "label": "PC (Windows)",
-          "file": "files/GonsDirect-PC-3.3.zip",
           "size": "315KB",
           "guide": "img/direct-pc.jpg",
-          "guideTitle": "사용 방법"
+          "guideTitle": "사용 방법",
+          "url": "https://naver.me/xVRvWII6",
+          "btn": "다운로드",
+          "newtab": true
         },
         {
           "key": "direct-iphone",
@@ -81,10 +85,10 @@
         {
           "key": "direct-manual",
           "label": "사용 설명서 (PDF)",
-          "url": "files/GonsDirect-Manual-3.3.pdf",
+          "url": "files/GonsDirect-Manual.pdf",
           "btn": "보기",
           "newtab": true,
-          "size": "308KB"
+          "size": "333KB"
         }
       ],
       "desc": "서버에 저장하지 않고 기기끼리 바로 보내는 파일 전송"
