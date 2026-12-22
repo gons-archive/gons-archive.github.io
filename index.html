@@ -284,7 +284,7 @@ if(SB.url&&SB.key){
   bdOn.hidden=false;
   const L=document.getElementById('bd-list'),more=document.getElementById('bd-more'),form=document.getElementById('bd-form'),txt=document.getElementById('bd-text'),nm=document.getElementById('bd-name'),msg=document.getElementById('bd-msg'),cntEl=document.getElementById('bd-count'),send=document.getElementById('bd-send');
   const H={apikey:SB.key};
-  const PAGE=20;let off=0;
+  const PAGE=20;let off=0,pinIds=new Set();
   const len=t=>[...t].length;
   const rpc=async(fn,arg)=>{const r=await fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(arg)});if(!r.ok)throw new Error(r.status);return r.json();};
   const WHY={bad:'비밀번호가 맞지 않습니다.',locked:'비밀번호를 여러 번 틀려 잠겼습니다. 10분 뒤에 다시 해 주세요.',none:'이미 지워졌거나 수정할 수 없는 글입니다.'};
@@ -318,12 +318,12 @@ if(SB.url&&SB.key){
     
     try{
       let pins=[];
-      if(reset){off=0;try{const q=await fetch(SB.url+'/rest/v1/posts?select=*&pinned=is.true&order=id.desc',{headers:H});if(q.ok)pins=await q.json();}catch(e){}}
-      const r=await fetch(SB.url+'/rest/v1/posts?select=*&order=id.desc&limit='+PAGE+'&offset='+off,{headers:H});
+      if(reset){off=0;try{const q=await fetch(SB.url+'/rest/v1/posts?select=*&pinned=is.true&order=id.desc',{headers:H,cache:'no-store'});if(q.ok)pins=await q.json();}catch(e){}pinIds=new Set(pins.map(p=>p.id));}
+      const r=await fetch(SB.url+'/rest/v1/posts?select=*&order=id.desc&limit='+PAGE+'&offset='+off,{headers:H,cache:'no-store'});
       if(!r.ok)throw new Error(r.status);
       const rows=await r.json();
       if(reset){L.textContent='';pins.forEach(p=>L.append(item(p)));}
-      rows.forEach(p=>{if(!p.pinned)L.append(item(p));});
+      rows.forEach(p=>{if(!pinIds.has(p.id))L.append(item(p));});
       off+=rows.length;more.hidden=rows.length<PAGE;
       if(!L.children.length){const e=document.createElement('li');e.className='bd-note';e.textContent='아직 글이 없습니다. 첫 글을 남겨 보세요.';L.append(e);}
     }catch(e){msg.textContent='글 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 보세요.';}
@@ -347,7 +347,7 @@ if(SB.url&&SB.key){
     }catch(err){msg.textContent='글을 올리지 못했습니다. 잠시 뒤 다시 시도해 주세요.';}
     finally{send.disabled=false;}
   });
-  document.getElementById('board').addEventListener('toggle',function once(ev){if(ev.target.open){load(true);ev.target.removeEventListener('toggle',once);}});
+  document.getElementById('board').addEventListener('toggle',ev=>{if(ev.target.open)load(true);});
 }else{bdOff.hidden=false;}
 const cb=document.getElementById('copybtn'),an=document.getElementById('acctnum');
 cb.addEventListener('click',async()=>{
