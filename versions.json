@@ -155,13 +155,13 @@
       "id": "pumsem",
       "name": "품셈",
       "mark": "품",
-      "version": "1.01",
+      "version": "1.02",
       "date": "2026.12.22",
       "files": [
         {
           "key": "pumsem-android",
           "label": "안드로이드",
-          "url": "https://naver.me/G5kGljDI",
+          "url": "https://naver.me/xeFeGh8B",
           "btn": "다운로드",
           "newtab": true,
           "size": "29MB",
@@ -170,7 +170,7 @@
         {
           "key": "pumsem-pc",
           "label": "PC (Windows)",
-          "url": "https://naver.me/FZoHhk4S",
+          "url": "https://naver.me/GQGnqgdV",
           "btn": "다운로드",
           "newtab": true,
           "size": "42MB",
@@ -179,12 +179,18 @@
         },
         {
           "key": "pumsem-iphone",
-          "label": "아이폰"
+          "label": "아이폰",
+          "url": "https://pumsem.pages.dev/",
+          "btn": "열기",
+          "newtab": true,
+          "size": "웹앱 · 설치 파일 없음",
+          "guide": "img/pumsem-iphone.jpg",
+          "guideTitle": "사용 방법"
         },
         {
           "key": "pumsem-manual",
           "label": "사용 설명서 (PDF)",
-          "file": "files/Pumsem-Manual-1.01.pdf",
+          "file": "files/Pumsem-Manual-1.02.pdf",
           "size": "0.7MB"
         }
       ],
