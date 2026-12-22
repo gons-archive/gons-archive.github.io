@@ -165,44 +165,31 @@
       "date": "2026.12.22",
       "files": [
         {
-          "key": "pumsem-android",
-          "label": "안드로이드",
-          "url": "https://naver.me/xeFeGh8B",
-          "btn": "다운로드",
-          "newtab": true,
-          "size": "29MB",
-          "guide": "img/pumsem-android.jpg"
-        },
-        {
-          "key": "pumsem-pc",
-          "label": "PC (Windows)",
-          "url": "https://naver.me/GQGnqgdV",
-          "btn": "다운로드",
-          "newtab": true,
-          "size": "42MB",
-          "guide": "img/pumsem-pc.jpg",
-          "guideTitle": "실행 방법"
-        },
-        {
-          "key": "pumsem-iphone",
-          "label": "아이폰",
+          "key": "pumsem-web",
+          "label": "열기",
           "url": "https://pumsem.pages.dev/",
           "btn": "열기",
-          "newtab": true,
-          "size": "웹앱 · 설치 파일 없음",
-          "guide": "img/pumsem-iphone.jpg",
-          "guideTitle": "사용 방법"
+          "size": "PC·안드로이드·아이폰 공용",
+          "newtab": true
+        },
+        {
+          "key": "pumsem-guide",
+          "label": "사용 방법",
+          "url": "img/pumsem-all.jpg",
+          "btn": "보기",
+          "size": "그림 안내",
+          "newtab": true
         },
         {
           "key": "pumsem-manual",
           "label": "사용 설명서 (PDF)",
-          "size": "0.7MB",
           "url": "files/Pumsem-Manual.pdf",
           "btn": "보기",
-          "newtab": true
+          "newtab": true,
+          "size": "0.9MB"
         }
       ],
-      "desc": "2026 건설공사 표준품셈 · 서울형품셈 2.0 검색 앱. 인터넷 없이 사용 가능"
+      "desc": "2026 건설공사 표준품셈 · 서울형품셈 2.0 검색 앱. 한 번 저장하면 인터넷 없이 사용 가능"
     }
   ]
 }
