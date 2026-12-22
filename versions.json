@@ -4,7 +4,7 @@
       "id": "viewer",
       "name": "Gon's viewer",
       "mark": "V",
-      "version": "3.2",
+      "version": "3.3",
       "date": "2026.12.22",
       "files": [
         {
@@ -12,7 +12,7 @@
           "label": "안드로이드",
           "size": "3.4MB",
           "guide": "img/viewer-android.jpg",
-          "url": "https://naver.me/5MvkeMRT",
+          "url": "https://naver.me/5l2GECJB",
           "btn": "다운로드",
           "newtab": true
         },
@@ -21,14 +21,14 @@
           "label": "PC (Windows)",
           "size": "6.2MB",
           "guide": "img/viewer-pc.jpg",
-          "url": "https://naver.me/5xgvCT7E",
+          "url": "https://naver.me/FuNdT6JJ",
           "btn": "다운로드",
           "newtab": true
         },
         {
           "key": "viewer-iphone",
           "label": "아이폰",
-          "url": "viewer/",
+          "url": "https://gonsviewer.pages.dev/",
           "btn": "열기",
           "size": "웹앱 · 설치 파일 없음",
           "guide": "img/viewer-iphone.jpg",
@@ -38,10 +38,10 @@
         {
           "key": "viewer-manual",
           "label": "사용 설명서 (PDF)",
-          "url": "files/GonsViewer-Manual-3.2.pdf",
+          "url": "files/GonsViewer-Manual-3.3.pdf",
           "btn": "보기",
           "newtab": true,
-          "size": "1.5MB"
+          "size": "1.7MB"
         }
       ],
       "desc": "광고 없는 통합 뷰어"
