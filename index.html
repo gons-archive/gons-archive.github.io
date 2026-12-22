@@ -242,6 +242,19 @@ header .stat b{color:var(--ink);font-weight:500}
   </div>
   </div>
 </details>
+<style>
+/* 단계별 색: 상위 폴더(밝은 파랑) > 하위 프로그램(남색) > 파일 줄(가장 어두움) */
+.folder{border-color:#3a6ed0}
+.fhead{background:#2456b3;color:#fff}
+.fhead .n{color:#dbe7ff}
+.fhead>svg:first-child path:first-child{fill:#f2b63c}.fhead>svg:first-child path:last-child{fill:#ffd980;opacity:1}
+.folder>.items{border-left:6px solid #2456b3;background:#0c1d40}
+.folder>.items>.item{border-top-color:#2a4274}
+.folder>.items>.item:first-child{border-top:0}
+.sub[open]>summary{background:#17315f}
+.sub[open]>.files{padding-top:14px}
+.frow{background:#081530;border-color:#2a4274}
+</style>
 <footer class="copy-ft">© 2026 Gon's Archive | Created by Younggon Kim. All rights reserved.</footer>
 </div>
 <style>.copy-ft{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px;line-height:1.6}</style>
