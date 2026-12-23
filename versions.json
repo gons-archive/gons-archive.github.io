@@ -210,5 +210,14 @@
         }
       ]
     }
+  ],
+  "links": [
+    {
+      "name": "해안·항만공학 계산도구",
+      "org": "국립한국해양대학교 해안·항만공학 연구실",
+      "desc": "파랑, 테트라포드 중량, 케이슨 파력, 월파 등 계산",
+      "url": "https://kmou-coastal.kr/#resources",
+      "icon": "img/link/kmou-coastal.png"
+    }
   ]
 }
