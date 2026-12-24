@@ -54,14 +54,14 @@
       "name": "Gon's Direct",
       "mark": "D",
       "version": "3.3",
-      "date": "2026.12.20",
+      "date": "2026.12.24",
       "files": [
         {
           "key": "direct-android",
           "label": "안드로이드",
           "size": "152KB",
           "guide": "img/direct-android.jpg",
-          "url": "https://naver.me/G1p3VKtv",
+          "url": "https://naver.me/FjmAzS2m",
           "btn": "다운로드",
           "newtab": true
         },
@@ -71,7 +71,7 @@
           "size": "315KB",
           "guide": "img/direct-pc.jpg",
           "guideTitle": "사용 방법",
-          "url": "https://naver.me/xVRvWII6",
+          "url": "https://naver.me/5qLFYMMc",
           "btn": "다운로드",
           "newtab": true
         },
@@ -91,7 +91,7 @@
           "url": "files/GonsDirect-Manual.pdf",
           "btn": "보기",
           "newtab": true,
-          "size": "333KB"
+          "size": "346KB"
         }
       ],
       "desc": "서버에 저장하지 않고 기기끼리 바로 보내는 파일 전송"
