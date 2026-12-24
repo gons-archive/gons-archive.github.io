@@ -7,15 +7,15 @@
       "id": "viewer",
       "name": "Gon's viewer",
       "mark": "V",
-      "version": "3.3",
-      "date": "2026.12.22",
+      "version": "3.4",
+      "date": "2026.12.24",
       "files": [
         {
           "key": "viewer-android",
           "label": "안드로이드",
           "size": "3.4MB",
           "guide": "img/viewer-android.jpg",
-          "url": "https://naver.me/5l2GECJB",
+          "url": "https://naver.me/xYNfce9B",
           "btn": "다운로드",
           "newtab": true
         },
@@ -24,7 +24,7 @@
           "label": "PC (Windows)",
           "size": "6.2MB",
           "guide": "img/viewer-pc.jpg",
-          "url": "https://naver.me/FuNdT6JJ",
+          "url": "https://naver.me/GwfvzJvZ",
           "btn": "다운로드",
           "newtab": true
         },
