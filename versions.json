@@ -226,7 +226,7 @@
         {
           "key": "portplan-guide",
           "label": "사용 방법",
-          "url": "img/portplan-all.jpg",
+          "url": "img/portplan-all.jpg?v=16",
           "btn": "보기",
           "size": "그림 안내",
           "newtab": true
@@ -234,7 +234,7 @@
         {
           "key": "portplan-manual",
           "label": "사용 설명서 (PDF)",
-          "url": "files/PortMasterPlan-Manual.pdf",
+          "url": "files/PortMasterPlan-Manual.pdf?v=16",
           "btn": "보기",
           "newtab": true,
           "size": "0.3MB"
