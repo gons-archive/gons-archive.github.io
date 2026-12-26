@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0a1a38">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gon's Archive</title>
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" href="img/site/icon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="img/site/icon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="img/site/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest?v=2">
+<meta name="description" content="직접 만든 무료 프로그램과 항만설계 자료를 나누는 곳">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gons-archive.github.io/">
+<meta property="og:title" content="Gon's Archive">
+<meta property="og:description" content="직접 만든 무료 프로그램과 항만설계 자료를 나누는 곳">
+<meta property="og:image" content="https://gons-archive.github.io/img/site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="apple-mobile-web-app-title" content="Gon's Archive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE plain and personal: a file room, nothing more
+   IDEA a tidy folder drawer: one folder, its programs inside
+   PICTURE the folder tree itself, drawn large as the page
+   COLOUR white ground, ink, one deep blue for folders, green-free
+   TYPE IBM Plex Sans KR + Noto Sans KR
+   LAYOUT title across the top, folder tree beneath at full width; phone stacks */
+:root{color-scheme:dark;--bg:#0a1a38;--ink:#e8eefb;--mute:#9fb0d0;--line:#223863;--panel:#11264d;--blue:#8fb8ff;--fold:#2f6bd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;line-height:1.15;letter-spacing:-.02em;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--fold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px}
+header{position:relative}
+@keyframes tw{0%,100%{opacity:.06}30%{opacity:.15}45%{opacity:1}55%{opacity:1}75%{opacity:.12}}
+header h1{font-size:clamp(32px,5vw,48px)}
+header .en{margin:6px 0 0;font-size:clamp(27px,3.9vw,36px);color:var(--mute);font-family:"IBM Plex Sans KR",sans-serif}
+.brand{display:flex;align-items:center;gap:14px}.brand img{flex:none;width:clamp(60px,9vw,88px);height:auto}
+@media (max-width:480px){.brand{gap:11px}.brand img{width:56px}header .brand h1{font-size:clamp(25px,8vw,32px);white-space:nowrap}header .brand .en{font-size:clamp(21px,6.7vw,27px);white-space:nowrap}}
+header .stat{margin:10px 0 0;font-size:14px;color:var(--mute)}
+header .stat b{color:var(--ink);font-weight:500}
+.cnt{font-size:13px;color:var(--mute);white-space:nowrap}
+</style>
+<div class="wrap">
+<header><div class="brand"><img src="img/site/icon.svg" alt="" width="72" height="72"><div><h1>김영곤 자료방</h1><p class="en">(Gon's Archive)</p></div></div><div class="hbtns"><button class="greet-open" type="button" id="greetopen" aria-haspopup="dialog"><svg width="22" height="18" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 2h26a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H15l-7 5v-5H4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#ffd980"/><path d="M17 18.2c-4-2.6-6-4.5-6-7a3.2 3.2 0 0 1 6-1.5 3.2 3.2 0 0 1 6 1.5c0 2.5-2 4.4-6 7z" fill="#6a4bb0"/></svg>개발자 인사말</button><button class="greet-open nt-open" type="button" id="ntopen" aria-haspopup="dialog"><svg width="19" height="18" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 8h4l10-5v16L7 14H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="#ffd980"/><path d="M6 15h4l1 5H8z" fill="#ffd980"/><path d="M19.5 7.5q3 3.5 0 7" stroke="#ffd980" stroke-width="2" fill="none" stroke-linecap="round"/></svg>공지사항<b class="ntn" id="ntnew" hidden aria-label="새 공지">N</b></button></div><p class="stat" id="stat" hidden>방문자 <b id="vis">-</b></p></header>
+
+<style>
+.folder{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fhead{display:flex;align-items:center;gap:14px;width:100%;padding:18px 20px;background:var(--panel);border:0;color:var(--ink);text-align:left;min-height:64px}
+.fhead h2{font-size:22px;flex:1}
+.fhead .n{font-size:14px;color:var(--mute);white-space:nowrap}
+.chev{transition:transform .2s}
+.folder[data-open=false] .chev{transform:rotate(-90deg)}
+.folder[data-open=false] .items{display:none}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:18px 20px 18px 36px;border-top:1px solid var(--line);position:relative}
+.item::before{content:"";position:absolute;left:30px;top:0;bottom:50%;border-left:2px solid var(--line);border-bottom:2px solid var(--line);width:10px;border-bottom-left-radius:6px}
+.app{width:44px;height:44px;border-radius:10px;background:var(--fold);overflow:hidden;display:grid;place-items:center;color:#fff;font:700 15px "IBM Plex Sans KR",sans-serif;margin-left:12px}
+.item h3{font-size:19px;padding-left:12px}
+.ver{padding-left:12px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.ver b{color:var(--ink);font-weight:500}
+.dl{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.dl.on{background:var(--fold);border-color:var(--fold);color:#fff}
+.files{grid-column:2/-1;display:grid;gap:10px;margin-top:12px;padding-left:12px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.plat{font-weight:700;min-width:7.5em}
+.size{color:var(--mute);font-size:14px;white-space:nowrap;margin-right:auto}
+.guide{flex-basis:100%}
+.intro{white-space:pre-line;font-size:15px;line-height:1.65;margin:8px 0 0;overflow-wrap:anywhere}.intro a{color:var(--blue)}
+.guide summary{cursor:pointer;color:var(--blue);font-size:15px;min-height:32px;display:flex;align-items:center}
+.gnote{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--panel);font-size:15px;max-width:560px}
+.guide img{display:block;width:100%;max-width:560px;height:auto;margin-top:10px;border-radius:10px;border:1px solid var(--line)}
+@media(max-width:560px){.files{grid-column:1/-1;padding-left:0}.frow .dl{margin-left:0}
+.item{grid-template-columns:44px minmax(0,1fr);padding-left:28px}.item::before{left:22px}.dl{grid-column:2;justify-self:start;margin-left:12px;margin-top:6px}}
+.item{display:block;padding:0;border-top:1px solid var(--line)}
+.item::before{display:none}
+.sub>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) 18px;gap:0 14px;align-items:center;padding:14px 20px 14px 36px;min-height:72px}
+.sub>summary::-webkit-details-marker{display:none}
+.sub>summary .app{margin-left:0}
+.sub>summary h3{padding-left:0}
+.sub>summary .ver{padding-left:0}
+.desc{font-size:14.5px;color:var(--ink);opacity:.88;margin:1px 0 3px;line-height:1.4}
+.sub[open]>summary svg{transform:rotate(180deg)}
+.sub .files{margin:0;padding:0 20px 18px 36px}
+.sub .empty2{padding:0 20px 18px 36px;color:var(--mute);font-size:15px}
+@media(max-width:560px){.sub>summary{padding-left:20px}.sub .files,.sub .empty2{padding-left:20px}}
+.app img{width:100%;height:100%;object-fit:cover;display:block}.app.lt{background:#fff;padding:3px}.app.lt img{object-fit:contain}
+</style>
+<section class="folder" id="software" data-open="false">
+  <button class="fhead" type="button" aria-expanded="false" aria-controls="sw-items">
+    <span class="fic"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><rect x="2" y="2" width="30" height="19" rx="3" fill="#ffd980"/><rect x="5" y="5" width="24" height="13" rx="1" fill="#1c3f86"/><path d="M13 9l-4 2.5 4 2.5M21 9l4 2.5-4 2.5" stroke="#ffd980" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21h8l1 4h-10z" fill="#f2b63c"/><rect x="9" y="24" width="16" height="3" rx="1.5" fill="#ffd980"/></svg></span>
+    <h2>Gon's Software</h2>
+    <span class="n" id="count"></span>
+    <svg class="chev" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <ul class="items" id="sw-items"></ul>
+</section>
+<section class="folder" id="harbor" data-open="false">
+  <button class="fhead" type="button" aria-expanded="false" aria-controls="hb-items">
+    <span class="fic"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 2v24h26z" fill="#ffd980" stroke="#ffd980" stroke-width="2" stroke-linejoin="round"/><path d="M9 13v8h9z" fill="#1c3f86"/><path d="M4 7h3M4 12h3M4 17h3" stroke="#1c3f86" stroke-width="1.6"/><path d="M28 2l4 3-11 14-5 2 1-5z" fill="#f2b63c" stroke="#1c3f86" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
+    <h2>설계참고자료</h2>
+    <span class="n" id="hcount"></span>
+    <svg class="chev" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <ul class="items" id="hb-items"></ul>
+</section>
+<!-- Gon's Playground: 새 폴더가 생겨도 자료 폴더 중 항상 맨 아래에 둔다(유용한 사이트만 그 아래). 목록은 versions.json의 playground -->
+<section class="folder" id="playground" data-open="false">
+  <button class="fhead" type="button" aria-expanded="false" aria-controls="pg-items">
+    <span class="fic"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M9 5h16c6 0 8 10 8 16 0 5-5 7-8 2l-2-3H11l-2 3c-3 5-8 3-8-2 0-6 2-16 8-16z" fill="#ffd980"/><path d="M10 10v7M6.500 13.500h7" stroke="#1c3f86" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="11" r="2.2" fill="#c2402f"/><circle cx="27" cy="15.500" r="2.2" fill="#1c3f86"/></svg></span>
+    <h2>Gon's Playground</h2>
+    <span class="n" id="pcount"></span>
+    <svg class="chev" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <ul class="items" id="pg-items"></ul>
+</section>
+<!-- 유용한 사이트: Gon's Playground 바로 아래에 둔다. 목록은 versions.json의 links -->
+<section class="folder" id="links" data-open="false">
+  <button class="fhead" type="button" aria-expanded="false" aria-controls="lk-items">
+    <span class="fic"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><circle cx="17" cy="14" r="12.5" fill="#ffd980"/><circle cx="17" cy="14" r="9.6" fill="none" stroke="#94570f" stroke-width="1.6"/><path d="M22.5 8.5l-3.3 7.7-4.4-4.4z" fill="#c8321f"/><path d="M11.5 19.5l3.3-7.7 4.4 4.4z" fill="#94570f"/></svg></span>
+    <h2>유용한 사이트</h2>
+    <span class="n" id="lcount"></span>
+    <svg class="chev" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <ul class="items lkbox" id="lk-items"></ul>
+</section>
+
+<style>
+.support{margin-top:28px;border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:grid;gap:14px}
+.support{display:block;padding:8px 20px}
+.support h2{font-size:22px;flex:1}
+.support summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px}
+.support summary::-webkit-details-marker{display:none}
+.support[open] summary svg{transform:rotate(180deg)}
+.support[open]{padding-bottom:22px}
+.support>:not(summary){margin-top:12px}
+.support p{margin:0;color:var(--mute)}
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 16px;border-radius:12px;background:var(--panel)}
+.bank{display:flex;align-items:center;gap:10px;font-weight:700}
+.bank i{width:28px;height:28px;border-radius:8px;background:#fee500;display:grid;place-items:center;font-style:normal;color:#191919;font-size:14px}
+.num{font:600 19px "IBM Plex Sans KR",sans-serif;letter-spacing:.01em;white-space:nowrap;margin-right:auto}
+.copy{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--fold);background:var(--bg);color:var(--blue);white-space:nowrap}
+</style>
+<style>
+.greet{margin-top:28px;border-top:2px solid var(--ink);padding-top:22px}
+.greet h2{font-size:clamp(24px,3.4vw,32px)}
+.greet .sub{margin:4px 0 16px;color:var(--mute);font-size:15px}
+.greet p{margin:0 0 14px;max-width:44em}
+.greet .sig{margin-top:18px;font-weight:700}
+.sup2{margin-top:28px;border:1px solid var(--line);border-radius:14px;padding:22px 20px}
+.sup2 h2{font-size:22px}
+.sup2 p{margin:10px 0 0;color:var(--mute)}
+.acct{display:grid;gap:6px;padding:14px 16px;border-radius:12px;background:var(--panel);margin-top:12px}
+.acct div{display:flex;flex-wrap:wrap;gap:4px 12px}
+.acct b{min-width:5em;font-weight:500;color:var(--mute)}
+.acct .num{font:600 19px "IBM Plex Sans KR",sans-serif;white-space:nowrap}
+.sup2 details{margin-top:14px}
+.sup2 summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:10px;border:1px solid var(--fold);color:var(--blue);list-style:none}
+.sup2 summary::-webkit-details-marker{display:none}
+.copy{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--fold);background:var(--bg);color:var(--blue);white-space:nowrap;margin-top:6px;justify-self:start}
+.fold{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:0 20px}
+.folder{margin-top:14px}
+.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:60px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary h2{font-size:22px;flex:1}
+.fold[open] summary svg{transform:rotate(180deg)}
+.fold .body{padding:2px 0 22px}
+.fold .body p{margin:0 0 14px;color:var(--ink);max-width:44em}
+.bd-list{display:grid;gap:10px;margin:0 0 16px;padding:0;list-style:none}
+.bd-post{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.bd-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:14px}
+.bd-head b{font-weight:700}
+.bd-head time{color:var(--mute)}
+.bd-body{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.bd-form{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.bd-form label{font-size:14px;color:var(--mute)}
+.bd-form input,.bd-form textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.bd-form textarea{min-height:120px;resize:vertical}
+.bd-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.bd-count{font-size:13px;color:var(--mute)}
+.bd-btn{min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--fold);background:var(--fold);color:#fff}
+.bd-btn.more{background:var(--bg);color:var(--blue)}
+.bd-msg{font-size:14px;color:var(--mute);min-height:1.4em}
+.bd-post.pin{border-color:#d9a93a;background:#1a2f55}.bd-pin{display:inline-block;margin-right:8px;padding:1px 9px;border-radius:999px;background:#ffd057;color:#2b1f00;font-size:13px;font-weight:700}
+.bd-acts{display:flex;gap:8px;margin-top:8px}
+.bd-act{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:14px}
+.bd-act.go{border-color:var(--fold);background:var(--fold);color:#fff}
+.bd-act.del{border-color:#c0394b;background:#c0394b;color:#fff}
+.bd-post .bd-form{margin-top:12px;padding-top:12px}
+.bd-note{font-size:13px;color:var(--mute);margin:0 0 12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+</style>
+
+<details class="fold" id="board">
+  <summary><svg class="fi f1" width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><rect x="4" y="1" width="26" height="26" rx="3" fill="#ffd980"/><path d="M9 8h16M9 14h16M9 20h9" stroke="#14706f" stroke-width="2.6" stroke-linecap="round"/></svg><h2>사용자 게시판</h2><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+  <div class="body">
+    <p class="bd-note">문의·저작권 관련 연락은 이메일로 주세요: <a href="mailto:ygkim798@gmail.com" style="color:var(--blue)">ygkim798@gmail.com</a></p>
+    <p class="bd-note">자유롭게 의견과 질문을 남겨 주세요. 글은 누구나 볼 수 있으니 개인정보나 비밀번호는 적지 마세요. 광고나 부적절한 글은 삭제될 수 있습니다.</p>
+    <div id="bd-off" hidden><p>게시판을 준비하고 있습니다. 곧 열립니다.</p></div>
+    <div id="bd-on" hidden>
+      <ul class="bd-list" id="bd-list"></ul>
+      <p style="margin:0 0 16px"><button class="bd-btn more" type="button" id="bd-more" hidden>이전 글 더 보기</button></p>
+      <form class="bd-form" id="bd-form" autocomplete="off">
+        <label for="bd-name">이름 (아무 이름이나 가능, 30자 이내)</label>
+        <input id="bd-name" maxlength="30" required>
+        <label for="bd-text">내용 (1,000자 이내)</label>
+        <textarea id="bd-text" required></textarea>
+        <label for="bd-pw">글 비밀번호 (4~20자, 나중에 수정·삭제할 때 필요)</label>
+        <input id="bd-pw" type="password" minlength="4" maxlength="20" autocomplete="new-password" required>
+        <p class="bd-note" style="margin:0">평소 쓰는 비밀번호는 넣지 마세요. 잊어버리면 찾을 수 없습니다.</p>
+        <input class="hp" id="bd-hp" tabindex="-1" aria-hidden="true">
+        <div class="bd-row"><span class="bd-count" id="bd-count">0 / 1000</span><button class="bd-btn" type="submit" id="bd-send">글 올리기</button></div>
+        <p class="bd-msg" id="bd-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</details>
+<style>
+/* 단계별 색: 상위 폴더(밝은 파랑) > 하위 프로그램(남색) > 파일 줄(가장 어두움) */
+.folder{border-color:#3a6ed0}
+.fhead{background:#2456b3;color:#fff}
+.fhead .n{color:#dbe7ff}
+.fhead>svg:first-child path:first-child{fill:#f2b63c}.fhead>svg:first-child path:last-child{fill:#ffd980;opacity:1}
+.folder>.items{border-left:6px solid #2456b3;background:#0c1d40}
+.folder>.items>.item{border-top-color:#2a4274}
+.folder>.items>.item:first-child{border-top:0}
+.sub[open]>summary{background:#17315f}
+.sub[open]>.files{padding-top:14px}
+.frow{background:#081530;border-color:#2a4274}
+</style>
+<div class="sup-line"><button class="sup-open" type="button" id="supopen" aria-haspopup="dialog">후원 안내</button></div>
+<style>
+/* 인사말과 게시판 색 */
+.fold:has(>summary .f1){border-color:#2b9391;background:#0b2430;overflow:hidden;padding-top:0}.fold:has(>summary .f1):not([open]){padding-bottom:0}.fold:has(>summary .f1)>summary{background:#14706f;color:#fff;margin:0 -20px;padding:0 20px;min-height:64px}
+.fold .body{padding-top:18px}.fold summary .fi{flex:none;transform:none!important}.fold[open] summary .fi{transform:none!important}
+</style>
+<style>
+/* 유용한 사이트 (목록은 versions.json의 links) */
+.lk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px;border:1px solid #2a4274;border-radius:12px;background:#081530;color:inherit;text-decoration:none}
+.lk:hover{border-color:#5b8df0}.lk b{font-size:17px;line-height:1.35}.lk span{grid-column:1;font-size:14px;line-height:1.45;color:var(--mute)}.lk .d{color:var(--ink);opacity:.88}
+.lk em{grid-column:2;grid-row:1/4;font-style:normal;color:#fff;background:#2f6bdc;border-radius:10px;min-height:44px;padding:0 14px;display:flex;align-items:center;white-space:nowrap;font-size:16px}
+.lk-n{font-size:14px;line-height:1.5;color:var(--mute);margin:0}
+#links{border-color:#c07d2a}#links .fhead{background:#94570f}#links .fhead .n{color:#fff}#links>.items{border-left-color:#94570f;background:#241a14}#links .lk{border-color:#c07d2a80;background:#0a1226}#links .lk em{background:#94570f}
+.fic{display:flex;flex:none}
+.lkbox{padding:16px 20px 18px;display:grid;gap:10px;list-style:none;margin:0}
+.app.lki{background:#1c4a94}.app.lki svg{width:26px;height:26px}
+@media(max-width:480px){.lk{grid-template-columns:1fr}.lk em{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+.lk.ic{grid-template-columns:48px minmax(0,1fr) auto}.lk.ic>img{grid-row:1/4;border-radius:10px;background:#fff;display:block}.lk.ic b,.lk.ic span{grid-column:2}.lk.ic em{grid-column:3}
+@media(max-width:480px){.lk.ic{grid-template-columns:48px minmax(0,1fr)}.lk.ic>img{align-self:start}.lk.ic em{grid-column:2}}
+</style>
+<style>
+.greet-open{display:inline-flex;align-items:center;gap:7px;margin-top:14px;height:40px;padding:0 16px;border-radius:999px;border:1px solid #8a6cd0;background:#6a4bb0;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#greetdlg{width:min(560px,calc(100vw - 24px));max-height:86vh;padding:0;border:1px solid #8a6cd0;border-radius:16px;background:#19173f;color:var(--ink);box-shadow:0 20px 60px #0009}
+#greetdlg[open]{display:flex;flex-direction:column}
+#greetdlg::backdrop{background:#040a18b8}
+#greetdlg h2{margin:0;padding:16px 20px;background:#6a4bb0;color:#fff;font-size:20px}
+#greetdlg .gbody{overflow:auto;padding:18px 20px 6px;overscroll-behavior:contain}
+#greetdlg .gbody p{margin:0 0 14px}#greetdlg .sig{font-weight:700}
+#greetdlg .gclose{flex:none;margin:10px 20px 16px;min-height:44px;border:1px solid #8a6cd0;border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}
+header+*,.wrap>#software{margin-top:0}
+</style>
+<dialog id="greetdlg" aria-labelledby="greeth"><h2 id="greeth" tabindex="-1" autofocus>개발자 인사말</h2><div class="gbody">
+  <p>안녕하십니까.<br>GON'S ARCHIVE를 방문해 주셔서 감사합니다.</p>
+  <p>저는 20여 년 이상 항만 및 해안 분야의 설계 실무에 종사해 왔으며, 항만 및 해안기술사로서 현장에서 다양한 경험과 기술적 고민을 이어가고 있습니다.</p>
+  <p>업무를 수행하다 보면 반복되는 작업이나 기존 프로그램만으로는 해결하기 어려운 불편함을 종종 경험하게 됩니다. 이러한 과정에서 조금이나마 업무에 도움이 될 수 있는 프로그램과 각종 자료를 직접 만들기 시작하였고, 혼자 활용하는 것에 그치기보다는 같은 분야에서 일하는 분들과 함께 나누면 좋겠다는 생각으로 본 자료실을 개설하게 되었습니다.</p>
+  <p>이곳에 공개하는 모든 개발 자료와 소프트웨어는 원칙적으로 무료 제공을 기본으로 합니다. 다만, 자료와 프로그램을 임의로 가공하거나 수정하여 상업적 목적으로 무단 배포·판매·제공하는 행위는 금지하오니 이 점 양해하여 주시기 바랍니다.</p>
+  <p>아울러 본 자료실의 소프트웨어는 공개된 기술 표준과 실무에서 통용되는 작업 흐름을 바탕으로 자체 개발하였습니다. 제3자의 지식재산권이나 라이선스를 침해하지 않도록 유의하였으나, 만약 권리 침해나 라이선스 관련 우려 사항을 발견하신다면 언제든지 연락해 주시기 바랍니다. 확인 후 즉시 게시 중단 또는 수정·삭제 조치를 취하겠습니다.</p>
+  <p>본 자료실에서 제공하는 프로그램과 자료는 실무자의 업무 편의를 돕기 위한 참고용 도구입니다. 실제 설계, 공사비 산정, 도면 검토 및 인허가 등에 적용할 경우 발생하는 최종 확인과 판단의 책임은 사용자에게 있으며, 자료 활용으로 인한 직·간접적 손해에 대해서는 책임을 지지 않음을 양해해 주시기 바랍니다.</p>
+  <p>본 자료실에서 제공하는 프로그램과 자료가 모든 분의 업무를 완벽하게 해결해 드릴 수는 없겠지만, 업무 중 마주하는 작은 불편함을 해소하고 작업 시간을 조금이라도 줄이는 데 도움이 된다면 그것만으로도 충분히 보람을 느낄 것 같습니다.</p>
+  <p>사용하시면서 불편한 점이나 수정이 필요한 사항, 추가되었으면 하는 기능과 개선 의견이 있다면 게시판을 통해 자유롭게 남겨주시기 바랍니다. 보내주신 의견은 향후 자료와 프로그램을 개선하는 데 소중히 활용하겠습니다.</p>
+  <p>솔직히 이 자료실을 언제까지 운영할 수 있을지는 장담하기 어렵습니다. 다만 운영하는 동안만큼은 꾸준히 자료를 보완하고 새로운 프로그램을 개발하여 공유할 수 있도록 노력하겠습니다.</p>
+  <p>제가 만든 작은 결과물이 누군가에게는 유용한 도구가 되기를 바랍니다.</p>
+  <p>방문해 주셔서 감사합니다.</p>
+  <p class="sig">김영곤 드림</p>
+</div><button class="gclose" type="button" id="greetclose">닫기</button></dialog>
+<script>{const d=document.getElementById('greetdlg');document.getElementById('greetopen').onclick=()=>{d.showModal();d.querySelector('.gbody').scrollTop=0};document.getElementById('greetclose').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}}</script>
+<style>
+.hbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hbtns .greet-open{margin:0;padding:0 12px;font-size:14px;gap:6px;white-space:nowrap}
+.hbtns .nt-open{background:#b8354a;border-color:#e0687a}
+.ntn{font-size:11px;font-weight:700;background:#ffd057;color:#2b1f00;border-radius:999px;min-width:17px;height:17px;display:inline-grid;place-items:center}
+.ntn[hidden]{display:none}
+#ntdlg{width:min(520px,calc(100vw - 24px));max-height:86vh;padding:0;border:1px solid #e0687a;border-radius:16px;background:#2a1424;color:var(--ink);box-shadow:0 20px 60px #0009}
+#ntdlg[open]{display:flex;flex-direction:column}
+#ntdlg::backdrop{background:#040a18b8}
+#ntdlg h2{margin:0;padding:16px 20px;background:#b8354a;color:#fff;font-size:20px}
+#ntdlg .nbody{overflow:auto;padding:0 20px;overscroll-behavior:contain}
+#ntdlg article{padding:14px 0;border-bottom:1px solid #ffffff22}
+#ntdlg h3{margin:0;font-size:16px}#ntdlg h3 .ntn{margin-right:7px;vertical-align:1px}
+#ntdlg time{display:block;font-size:13px;color:var(--mute);margin:3px 0 7px}
+#ntdlg article p{margin:0;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.npages{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 20px 0}.npages:empty{display:none}
+.npages button{min-width:40px;min-height:40px;border-radius:9px;border:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}
+.npages button[aria-current]{background:#b8354a;border-color:#e0687a;color:#fff}
+#ntdlg .gclose{flex:none;margin:14px 20px 16px;min-height:44px;border:1px solid #e0687a;border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}
+</style>
+<dialog id="ntdlg" aria-labelledby="nth"><h2 id="nth" tabindex="-1" autofocus>공지사항</h2><div class="nbody" id="ntlist"></div><div class="npages" id="ntpages"></div><button class="gclose" type="button" id="ntclose">닫기</button></dialog>
+<script>
+/* 공지: versions.json의 notices {date, title, body, until(선택)}. N은 올린 날부터 7일 */
+{const d=document.getElementById('ntdlg'),list=document.getElementById('ntlist'),pages=document.getElementById('ntpages'),PER=5;let items=[],cur=0;
+const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const isNew=n=>(Date.parse(today())-Date.parse(n.date))/864e5<7;
+const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+const draw=()=>{list.textContent='';pages.textContent='';
+  if(!items.length){const a=el('article');a.append(el('p','등록된 공지가 없습니다.'));list.append(a);return}
+  items.slice(cur*PER,(cur+1)*PER).forEach(n=>{const a=el('article'),h=el('h3');if(isNew(n)){const b=el('b','N');b.className='ntn';h.append(b)}h.append(n.title);a.append(h,el('time',n.date.replace(/-/g,'.')),el('p',n.body));list.append(a)});
+  const c=Math.ceil(items.length/PER);if(c>1)for(let i=0;i<c;i++){const b=el('button',i+1);b.type='button';if(i===cur)b.setAttribute('aria-current','page');b.onclick=()=>{cur=i;draw();list.scrollTop=0;pages.children[i].focus()};pages.append(b)}};
+const load=()=>fetch('versions.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const t=today();items=(j.notices||[]).filter(n=>!n.until||n.until>=t).sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('ntnew').hidden=!items.some(isNew);draw()});
+draw();load().catch(()=>{list.textContent='';list.append(el('p','공지를 불러오지 못했습니다. 새로고침해 주세요.'))});
+document.getElementById('ntopen').onclick=()=>{cur=0;load().catch(()=>{});d.showModal();list.scrollTop=0};
+document.getElementById('ntclose').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}}
+</script>
+<footer class="copy-ft">© 2026 Gon's Archive | Created by Younggon Kim. All rights reserved.</footer>
+<style>
+.sup-open{font:inherit;font-size:14px;color:var(--mute);background:none;border:0;padding:0 6px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4a659c}
+.sup-open:hover{color:#fff}
+.sup-line{text-align:right;margin-top:10px}
+#supdlg{width:min(440px,calc(100vw - 32px));border:1px solid #3a6ed0;border-radius:16px;background:#0c1d40;color:inherit;padding:20px;box-shadow:0 20px 60px #0009}
+#supdlg::backdrop{background:#040a18b8}
+#supdlg h2{font-size:20px;margin:0 0 10px}#supdlg p{margin:0 0 10px;color:var(--mute);font-size:16px}
+#supdlg .sup-close{display:block;width:100%;min-height:44px;margin-top:12px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}
+</style>
+<dialog id="supdlg" aria-labelledby="suph"><h2 id="suph">후원 안내</h2>
+<p>이곳의 자료와 프로그램이 계속 발전할 수 있도록 자발적인 후원을 받고 있습니다.</p>
+  <p>보내주신 후원금은 새로운 프로그램 개발과 기존 프로그램의 업데이트에 사용하겠습니다. 후원 여부와 관계없이 모든 자료는 동일하게 이용하실 수 있습니다.</p>
+  <div class="acct">
+    <div><b>은행명</b><span>카카오뱅크</span></div>
+    <div><b>계좌번호</b><span class="num" id="acctnum">3333-02-6305023</span></div>
+    <div><b>예금주</b><span>김영곤</span></div>
+    <button class="copy" type="button" id="copybtn">계좌번호 복사</button>
+  </div>
+<button class="sup-close" type="button" id="supclose">닫기</button></dialog>
+<script>{const d=document.getElementById('supdlg');document.getElementById('supopen').onclick=()=>d.showModal();document.getElementById('supclose').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}}</script>
+
+</div>
+<style>.copy-ft{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px;line-height:1.6}</style>
+
+<script data-goatcounter="https://gons-archive.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+{
+const GC='https://gons-archive.goatcounter.com/counter/';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const num=v=>v==null?null:parseInt(String(v).replace(/[^0-9]/g,''),10)||0;
+const getCount=async url=>{try{const r=await fetch(url);if(!r.ok)return null;return num((await r.json()).count);}catch(e){return null;}};
+const fileBtn=f=>f.url?`<a class="dl on" href="${esc(f.url)}"${f.newtab?' target="_blank" rel="noopener"':''} data-k="${esc(f.key)}" data-l="${esc(f.label)}">${esc(f.btn||'열기')}</a>`:f.file?`<a class="dl on" href="${esc(f.file)}" download data-k="${esc(f.key)}" data-l="${esc(f.label)}">다운로드</a>`:'<span class="dl" aria-disabled="true">준비 중</span>';
+const fileRow=f=>`<div class="frow"><span class="plat">${esc(f.label)}</span><span class="size">${esc(f.size||'')}</span><span class="cnt"></span>${fileBtn(f)}${f.guide?`<details class="guide"><summary>${esc(f.guideTitle||'설치 방법')}</summary><img src="${esc(f.guide)}" alt="${esc(f.label)} ${esc(f.guideTitle||'설치 방법')} 안내" loading="lazy"></details>`:''}</div>`;
+const DESCS={"viewer": "광고 없는 통합 뷰어", "direct": "서버에 저장하지 않고 기기끼리 바로 보내는 파일 전송", "pdfdiet": "PDF 용량을 줄이고 큰 파일은 나눠 주는 프로그램", "harborsearch": "항만·어항 설계기준, 표준시방서, 전문시방서 통합 검색"};
+const ICONS={viewer:'img/app/viewer.png',direct:'img/app/direct.png',pdfdiet:'img/app/pdfdiet.png',harborsearch:'img/app/harbor.png',pumsem:'img/app/pumsem.png',portplan:'img/app/portplan.png?v=16',bokgwon:'bokgwon/icon-192.png',gonscs:'img/app/gonscs.png'};
+const lkCards=l=>l.map(x=>`<a class="lk${x.icon?" ic":""}" href="${esc(x.url)}" target="_blank" rel="noopener">${x.icon?`<img src="${esc(x.icon)}" alt="" width="48" height="48">`:""}<b>${esc(x.name)}</b><span>${esc(x.org)}</span><span class="d">${esc(x.desc)}</span><em>바로가기 ↗</em></a>`).join('')+'<p class="lk-n">다른 기관이 운영하는 외부 사이트입니다. 계산 결과는 직접 확인 후 사용하세요.</p>';
+/* 긴 소개 글(versions.json의 intro): [제목] 줄은 굵게, 주소는 링크로 */
+const introBox=t=>`<details class="guide"><summary>자세한 소개</summary><p class="intro">${esc(t).replace(/^\[(.+)\]$/gm,'<b>$1</b>').replace(/https:\/\/[^\s]+/g,'<a href="$&" target="_blank" rel="noopener">$&</a>')}</p></details>`;
+const render=(list,ul,cnt)=>{
+  ul.innerHTML=list.map(x=>`<li class="item"><details class="sub"><summary><div class="app${x.id==='pdfdiet'?' lt':''}" aria-hidden="true">${ICONS[x.id]?`<img src="${ICONS[x.id]}" alt="">`:esc(x.mark)}</div><div><h3>${esc(x.name)}</h3>${(x.desc||DESCS[x.id])?`<div class="desc">${esc(x.desc||DESCS[x.id])}</div>`:''}<div class="ver">${x.note?`<span>${esc(x.note)}</span>`:`<span>최신 버전 <b>${x.version?esc(x.version):'등록 전'}</b></span>`}${x.date?`<span>${esc(x.date)}</span>`:''}</div></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>${x.files.length?`<div class="files">${x.files.map(fileRow).join('')}${x.intro?introBox(x.intro):''}</div>`:'<p class="empty2">아직 등록된 파일이 없습니다.</p>'}</details></li>`).join('');
+  cnt.textContent=list.length+'개';
+};
+/* 방문자 = 시작값 351 + 2026-12-24부터 GoatCounter가 센 첫 화면 방문 수 */
+const VIS_BASE=351,VIS_FROM='2026-12-24';
+const stats=async()=>{
+  const el=document.getElementById('vis');
+  const show=v=>{el.textContent=(VIS_BASE+(v||0)).toLocaleString('ko-KR');document.getElementById('stat').hidden=false;};
+  show(0);
+  show(await getCount(GC+encodeURIComponent('/')+'.json?start='+VIS_FROM));
+};
+stats();
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a.dl[data-k]');if(!a)return;
+  try{window.goatcounter&&window.goatcounter.count({path:'download-'+a.dataset.k,title:'다운로드 '+a.dataset.k,event:true});}catch(err){}
+});
+fetch('versions.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const hb=d.harbor||[],pg=d.playground||[];render(d.software,document.getElementById('sw-items'),document.getElementById('count'));render(hb,document.getElementById('hb-items'),document.getElementById('hcount'));{const L=d.links||[];document.getElementById('lk-items').innerHTML='<li style="display:grid;gap:10px">'+lkCards(L)+'</li>';document.getElementById('lcount').textContent=L.length+'개'}render(pg,document.getElementById('pg-items'),document.getElementById('pcount'));}).catch(()=>{document.getElementById('sw-items').innerHTML='<li class="empty" style="padding:20px;color:var(--mute)">자료 목록을 불러오지 못했습니다. 새로고침해 보세요.</li>';});
+const SB={url:'https://agrbaoovsdhcglkjxxbs.supabase.co',key:'sb_publishable__UHej5elr36KpKyXPoXU4Q_6hSGY60W'};
+const bdOff=document.getElementById('bd-off'),bdOn=document.getElementById('bd-on');
+if(SB.url&&SB.key){
+  bdOn.hidden=false;
+  const L=document.getElementById('bd-list'),more=document.getElementById('bd-more'),form=document.getElementById('bd-form'),txt=document.getElementById('bd-text'),nm=document.getElementById('bd-name'),msg=document.getElementById('bd-msg'),cntEl=document.getElementById('bd-count'),send=document.getElementById('bd-send');
+  const H={apikey:SB.key};
+  const PAGE=20;let off=0,pinIds=new Set();
+  const len=t=>[...t].length;
+  const rpc=async(fn,arg)=>{const r=await fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(arg)});if(!r.ok)throw new Error(r.status);return r.json();};
+  const WHY={bad:'비밀번호가 맞지 않습니다.',locked:'비밀번호를 여러 번 틀려 잠겼습니다. 10분 뒤에 다시 해 주세요.',none:'이미 지워졌거나 수정할 수 없는 글입니다.'};
+  const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n;};
+  const panel=(p,li,mode)=>{
+    const old=li.querySelector('.bd-form');if(old){const same=old.dataset.mode===mode;old.remove();if(same)return;}
+    const f=el('form','bd-form');f.dataset.mode=mode;f.autocomplete='off';let ta=null;
+    if(mode==='edit'){ta=el('textarea');ta.value=p.body;ta.setAttribute('aria-label','고칠 내용');f.append(ta);}
+    else f.append(el('p','bd-note','이 글을 지울까요? 지운 글은 되살릴 수 없습니다.'));
+    const pw=el('input');pw.type='password';pw.maxLength=20;pw.autocomplete='off';pw.placeholder='글 비밀번호';pw.setAttribute('aria-label','글 비밀번호');
+    const row=el('div','bd-acts'),go=el('button','bd-act '+(ta?'go':'del'),ta?'저장':'삭제하기'),no=el('button','bd-act','취소'),m=el('p','bd-msg');
+    go.type='submit';no.type='button';m.setAttribute('role','status');no.addEventListener('click',()=>f.remove());
+    row.append(go,no);f.append(pw,row,m);
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const body=ta?ta.value.trim():'';
+      if(ta&&(!body||len(body)>1000)){m.textContent=body?'1,000자 이내로 줄여 주세요.':'내용을 입력해 주세요.';return;}
+      if(!pw.value){m.textContent='글 비밀번호를 입력해 주세요.';return;}
+      go.disabled=true;m.textContent='처리하는 중…';
+      try{
+        const r=ta?await rpc('post_update',{p_id:p.id,p_pw:pw.value,p_body:body}):await rpc('post_delete',{p_id:p.id,p_pw:pw.value});
+        if(r==='ok'){msg.textContent='';if(ta)li.replaceWith(item({...p,body,edited_at:new Date().toISOString()}));else load(true);return;}
+        m.textContent=WHY[r]||'처리하지 못했습니다.';pw.value='';
+      }catch(err){m.textContent='처리하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';}
+      go.disabled=false;
+    });
+    li.append(f);(ta||pw).focus();
+  };
+  const item=p=>{const li=document.createElement('li');li.className='bd-post'+(p.pinned?' pin':'');const h=document.createElement('div');h.className='bd-head';const b=document.createElement('b');b.textContent=p.name;if(p.pinned)b.prepend(el('span','bd-pin','공지'));const t=document.createElement('time');t.textContent=new Date(p.created_at).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'})+(p.edited_at?' (수정됨)':'');h.append(b,t);const d=document.createElement('p');d.className='bd-body';d.textContent=p.body;const a=el('div','bd-acts'),ed=el('button','bd-act','수정'),de=el('button','bd-act','삭제');ed.type=de.type='button';ed.addEventListener('click',()=>panel(p,li,'edit'));de.addEventListener('click',()=>panel(p,li,'del'));a.append(ed,de);li.append(h,d,a);return li;};
+  const load=async(reset)=>{
+    
+    try{
+      let pins=[];
+      if(reset){off=0;try{const q=await fetch(SB.url+'/rest/v1/posts?select=*&pinned=is.true&order=id.desc',{headers:H,cache:'no-store'});if(q.ok)pins=await q.json();}catch(e){}pinIds=new Set(pins.map(p=>p.id));}
+      const r=await fetch(SB.url+'/rest/v1/posts?select=*&order=id.desc&limit='+PAGE+'&offset='+off,{headers:H,cache:'no-store'});
+      if(!r.ok)throw new Error(r.status);
+      const rows=await r.json();
+      if(reset){L.textContent='';pins.forEach(p=>L.append(item(p)));}
+      rows.forEach(p=>{if(!pinIds.has(p.id))L.append(item(p));});
+      off+=rows.length;more.hidden=rows.length<PAGE;
+      if(!L.children.length){const e=document.createElement('li');e.className='bd-note';e.textContent='아직 글이 없습니다. 첫 글을 남겨 보세요.';L.append(e);}
+    }catch(e){msg.textContent='글 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 보세요.';}
+  };
+  more.addEventListener('click',()=>load(false));
+  txt.addEventListener('input',()=>{cntEl.textContent=len(txt.value)+' / 1000';});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(document.getElementById('bd-hp').value)return;
+    const name=nm.value.trim(),body=txt.value.trim(),pwI=document.getElementById('bd-pw'),pw=pwI.value;
+    if(!name||!body){msg.textContent='이름과 내용을 입력해 주세요.';return;}
+    if(len(name)>30||len(body)>1000){msg.textContent='글자 수를 줄여 주세요.';return;}
+    if(len(pw)<4||len(pw)>20){msg.textContent='글 비밀번호를 4~20자로 정해 주세요.';return;}
+    let last=0;try{last=+localStorage.getItem('bd-last')||0;}catch(err){}
+    if(Date.now()-last<30000){msg.textContent='잠시 뒤에 다시 올려 주세요. 연속 글쓰기는 30초 간격으로 제한됩니다.';return;}
+    send.disabled=true;msg.textContent='올리는 중…';
+    try{
+      if(await rpc('post_create',{p_name:name,p_body:body,p_pw:pw})!=='ok')throw new Error('create');
+      try{localStorage.setItem('bd-last',String(Date.now()));}catch(err){}
+      txt.value='';pwI.value='';cntEl.textContent='0 / 1000';msg.textContent='글을 올렸습니다.';load(true);
+    }catch(err){msg.textContent='글을 올리지 못했습니다. 잠시 뒤 다시 시도해 주세요.';}
+    finally{send.disabled=false;}
+  });
+  document.getElementById('board').addEventListener('toggle',ev=>{if(ev.target.open)load(true);});
+}else{bdOff.hidden=false;}
+const cb=document.getElementById('copybtn'),an=document.getElementById('acctnum');
+cb.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('카카오뱅크 3333-02-6305023 김영곤');cb.textContent='복사됨';}
+  catch(e){const r=document.createRange();r.selectNodeContents(an);const s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='선택됨, 복사하세요';}
+  setTimeout(()=>{cb.textContent='계좌번호 복사';},2000);
+});
+document.querySelectorAll('section.folder').forEach(f=>{const b=f.querySelector('.fhead');
+b.addEventListener('click',()=>{const o=f.dataset.open!=='true';f.dataset.open=o;b.setAttribute('aria-expanded',o);});});
+}
+</script>
+</body>
+</html>
