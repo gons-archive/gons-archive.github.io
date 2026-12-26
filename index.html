@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#0a1a38">
+<meta name="theme-color" content="#f3f5f9">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gon's Archive</title>
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
@@ -54,7 +54,9 @@ header .stat b{color:var(--ink);font-weight:500}
 .cnt{font-size:13px;color:var(--mute);white-space:nowrap}
 </style>
 <div class="wrap">
-<header><div class="brand"><img src="img/site/icon.svg" alt="" width="72" height="72"><div><h1>김영곤 자료방</h1><p class="en">(Gon's Archive)</p></div></div><div class="hbtns"><button class="greet-open" type="button" id="greetopen" aria-haspopup="dialog"><svg width="22" height="18" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 2h26a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H15l-7 5v-5H4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#ffd980"/><path d="M17 18.2c-4-2.6-6-4.5-6-7a3.2 3.2 0 0 1 6-1.5 3.2 3.2 0 0 1 6 1.5c0 2.5-2 4.4-6 7z" fill="#6a4bb0"/></svg>개발자 인사말</button><button class="greet-open nt-open" type="button" id="ntopen" aria-haspopup="dialog"><svg width="19" height="18" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 8h4l10-5v16L7 14H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="#ffd980"/><path d="M6 15h4l1 5H8z" fill="#ffd980"/><path d="M19.5 7.5q3 3.5 0 7" stroke="#ffd980" stroke-width="2" fill="none" stroke-linecap="round"/></svg>공지사항<b class="ntn" id="ntnew" hidden aria-label="새 공지">N</b></button></div><p class="stat" id="stat" hidden>방문자 <b id="vis">-</b></p></header>
+<header><div class="brand"><img src="img/site/icon.svg" alt="" width="50" height="50"><div><h1>김영곤 자료방</h1><p class="en">Gon's Archive</p></div></div></header>
+<button class="nt-banner" type="button" id="ntopen" aria-haspopup="dialog"><em>공지</em><span id="ntlatest">공지사항</span><b class="ntn" id="ntnew" hidden aria-label="새 공지">N</b><i aria-hidden="true">›</i></button>
+<nav class="cards" aria-label="자료 폴더"><button type="button" class="card" data-t="software" aria-expanded="false" style="--c:#2f5bd0"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i><b>Gon's Software</b><span>뷰어 · 파일전송 · PDF</span></button><button type="button" class="card" data-t="harbor" aria-expanded="false" style="--c:#0f766e"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4l16 16z"/><path d="M8 16v-3l3 3z"/></svg></i><b>설계참고자료</b><span>기준 · 품셈 · 평면도</span></button><button type="button" class="card" data-t="playground" aria-expanded="false" style="--c:#7c3aed"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.500v4M6 12.500h4M15.500 11.500h.01M17.500 14h.01"/></svg></i><b>Gon's Playground</b><span>재미로 보는 놀이</span></button><button type="button" class="card" data-t="links" aria-expanded="false" style="--c:#b45309"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg></i><b>유용한 사이트</b><span>참고할 만한 곳</span></button></nav>
 
 <style>
 .folder{border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -240,6 +242,7 @@ header .stat b{color:var(--ink);font-weight:500}
 .sub[open]>.files{padding-top:14px}
 .frow{background:#081530;border-color:#2a4274}
 </style>
+<div class="foot-row"><button class="greet-link" type="button" id="greetopen" aria-haspopup="dialog">개발자 인사말</button><p class="stat" id="stat" hidden>방문 <b id="vis">-</b></p></div>
 <div class="sup-line"><button class="sup-open" type="button" id="supopen" aria-haspopup="dialog">후원 안내</button></div>
 <style>
 /* 인사말과 게시판 색 */
@@ -317,12 +320,12 @@ const draw=()=>{list.textContent='';pages.textContent='';
   if(!items.length){const a=el('article');a.append(el('p','등록된 공지가 없습니다.'));list.append(a);return}
   items.slice(cur*PER,(cur+1)*PER).forEach(n=>{const a=el('article'),h=el('h3');if(isNew(n)){const b=el('b','N');b.className='ntn';h.append(b)}h.append(n.title);a.append(h,el('time',n.date.replace(/-/g,'.')),el('p',n.body));list.append(a)});
   const c=Math.ceil(items.length/PER);if(c>1)for(let i=0;i<c;i++){const b=el('button',i+1);b.type='button';if(i===cur)b.setAttribute('aria-current','page');b.onclick=()=>{cur=i;draw();list.scrollTop=0;pages.children[i].focus()};pages.append(b)}};
-const load=()=>fetch('versions.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const t=today();items=(j.notices||[]).filter(n=>!n.until||n.until>=t).sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('ntnew').hidden=!items.some(isNew);draw()});
+const load=()=>fetch('versions.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const t=today();items=(j.notices||[]).filter(n=>!n.until||n.until>=t).sort((a,b)=>b.date.localeCompare(a.date));if(items[0])document.getElementById('ntlatest').textContent=items[0].title;document.getElementById('ntnew').hidden=!items.some(isNew);draw()});
 draw();load().catch(()=>{list.textContent='';list.append(el('p','공지를 불러오지 못했습니다. 새로고침해 주세요.'))});
 document.getElementById('ntopen').onclick=()=>{cur=0;load().catch(()=>{});d.showModal();list.scrollTop=0};
 document.getElementById('ntclose').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}}
 </script>
-<footer class="copy-ft">© 2026 Gon's Archive | Created by Younggon Kim. All rights reserved.</footer>
+<footer class="copy-ft">© 2026 김영곤 · Gon's Archive.<br>All rights reserved.</footer>
 <style>
 .sup-open{font:inherit;font-size:14px;color:var(--mute);background:none;border:0;padding:0 6px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4a659c}
 .sup-open:hover{color:#fff}
@@ -346,6 +349,54 @@ document.getElementById('ntclose').onclick=()=>d.close();d.onclick=e=>{if(e.targ
 
 </div>
 <style>.copy-ft{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px;line-height:1.6}</style>
+
+<style>
+/* 2026-12-26 카드형 디자인. 원래 디자인은 backup/original-design.html */
+:root{color-scheme:light;--bg:#fff;--ink:#171d33;--mute:#666e85;--line:#e4e7ef;--panel:#f3f5fa;--blue:#2450c8;--fold:#2f5bd0}
+body{background:#f3f5f9}
+.wrap{max-width:560px;padding:22px 18px 24px}
+header{border:0;padding:0;margin:0}
+.brand{gap:13px}.brand img{width:50px!important}
+header .brand h1{font-size:23px;white-space:nowrap}header .brand .en{font-size:14px;margin:4px 0 0;color:var(--mute);white-space:nowrap}
+.nt-banner{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0 12px;min-height:48px;padding:10px 15px;border:0;border-radius:14px;background:#171d53;color:#fff;font-size:14px;text-align:left}
+.nt-banner em{font-style:normal;font-weight:700;font-size:12px;color:#ffd057}
+.nt-banner span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.nt-banner i{font-style:normal}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:15px 14px;background:#fff;color:var(--ink);border:2px solid #fff;border-radius:18px;box-shadow:0 1px 2px #0000000d,0 6px 18px #1d29550d;line-height:1.35}
+.card i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff)}
+.card b{font-size:15px;margin-top:13px;letter-spacing:-.03em}
+.card span{font-size:12px;color:var(--mute);margin-top:2px}
+.card[aria-expanded=true]{border-color:var(--c)}
+section.folder{margin-top:11px;border:0!important;border-radius:18px;background:#fff;box-shadow:0 6px 18px #1d29550d;scroll-margin-top:10px}
+section.folder[data-open=false]{display:none}
+section.folder .fhead,#links .fhead{background:#fff;color:var(--tc);min-height:0;padding:14px 18px 10px;pointer-events:none}
+section.folder .fhead h2{font-size:14px}
+section.folder .fhead .fic,section.folder .fhead .chev{display:none}
+section.folder .fhead .n,#links .fhead .n{color:var(--mute)}
+#software{--tc:#2f5bd0}#harbor{--tc:#0f766e}#playground{--tc:#7c3aed}#links{--tc:#b45309}
+.folder>.items,#links>.items{border:0;border-top:1px solid var(--line);background:#fff}
+.folder>.items>.item{border-top-color:var(--line)}
+.sub>summary,.sub .files,.sub .empty2{padding-left:16px;padding-right:16px}
+.sub>summary h3{font-size:17px}
+.sub[open]>summary{background:var(--panel)}
+.frow{background:#fff;border-color:var(--line)}
+.dl.on{color:#fff}
+.lkbox{padding:14px 16px 16px}
+.lk,#links .lk{background:#fff;border-color:var(--line)}
+.fold:has(>summary .f1){margin-top:11px;border:0;border-radius:18px;background:#fff;box-shadow:0 6px 18px #1d29550d;padding:0 16px}
+.fold:has(>summary .f1)>summary{background:#fff;color:var(--ink);margin:0 -16px;padding:0 16px;min-height:58px}
+.fold summary h2{font-size:16px}
+.f1{width:26px;height:22px}.f1 rect{fill:none;stroke:#475569;stroke-width:2.4}.f1 path{stroke:#475569}
+.bd-post.pin{background:#fff8e1}
+.foot-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.greet-link{background:none;border:0;padding:0;min-height:44px;font-size:14px;color:var(--mute);cursor:pointer}
+header .stat,.stat{margin:0;font-size:13px;color:var(--mute)}.stat b{font-weight:500}
+.sup-line{margin-top:0}.sup-open{text-decoration-color:#aab1c4}.sup-open:hover{color:var(--ink)}
+.copy-ft{margin-top:16px;padding-top:0;border:0;font-size:12.5px}
+#greetdlg,#ntdlg,#supdlg{background:#fff;color:var(--ink)}
+#greetdlg h2,#ntdlg h2{color:#fff}
+#ntdlg article{border-bottom-color:var(--line)}
+</style>
 
 <script data-goatcounter="https://gons-archive.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
@@ -456,8 +507,13 @@ cb.addEventListener('click',async()=>{
   catch(e){const r=document.createRange();r.selectNodeContents(an);const s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='선택됨, 복사하세요';}
   setTimeout(()=>{cb.textContent='계좌번호 복사';},2000);
 });
-document.querySelectorAll('section.folder').forEach(f=>{const b=f.querySelector('.fhead');
-b.addEventListener('click',()=>{const o=f.dataset.open!=='true';f.dataset.open=o;b.setAttribute('aria-expanded',o);});});
+/* 카드를 누르면 그 폴더만 아래에 펼친다. 다시 누르면 닫힌다 */
+const cards=[...document.querySelectorAll('.card')];
+cards.forEach(c=>c.addEventListener('click',()=>{
+  const open=c.getAttribute('aria-expanded')!=='true';
+  cards.forEach(x=>{const on=open&&x===c;x.setAttribute('aria-expanded',on);document.getElementById(x.dataset.t).dataset.open=on;});
+  if(open){const s=document.getElementById(c.dataset.t);if(s.getBoundingClientRect().top>innerHeight-160)s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
+}));
 }
 </script>
 </body>
