@@ -42,7 +42,9 @@ def main():
         for g in sys.argv[2:]:
             for i in sorted(cur):
                 if cur[i] and N[qg(i)]==N[G.index(g)]:show(i)
-        print('호수',pack['v'],'모두',sum(1 for x in cur.values() if x),{f'{G[k]} {n}':sum(1 for i in cur if qg(i)==k and cur[i]) for k,n in enumerate(N)});return
+        print('호수',pack['v'],'모두',sum(1 for x in cur.values() if x),{f'{G[k]} {n}':sum(1 for i in cur if qg(i)==k and cur[i]) for k,n in enumerate(N)})
+        if len(sys.argv)==2:print('문제가 많아 개수만 보입니다. 새 문제를 낼 장르는 list sp 처럼 장르 기호를 붙여 모두 읽고, 내려는 정답은 find 낱말 로 겹치는지 확인하세요.')
+        return
     if sys.argv[1:2]==['find'] and len(sys.argv)>2:
         for w in sys.argv[2:]:
             print('##',w)
