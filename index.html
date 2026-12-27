@@ -388,6 +388,7 @@ section.folder .fhead .n,#links .fhead .n{color:var(--mute)}
 .fold summary h2{font-size:16px}
 .f1{width:26px;height:22px}.f1 rect{fill:none;stroke:#475569;stroke-width:2.4}.f1 path{stroke:#475569}
 .bd-post.pin{background:#fff8e1}
+.safe{margin:0;padding:11px 13px;border-radius:12px;background:#eaf7ee;color:#14532d;font-size:14px;line-height:1.55}
 .foot-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .greet-link{background:none;border:0;padding:0;min-height:44px;font-size:14px;color:var(--mute);cursor:pointer}
 header .stat,.stat{margin:0;font-size:13px;color:var(--mute)}.stat b{font-weight:500}
@@ -413,7 +414,7 @@ const lkCards=l=>l.map(x=>`<a class="lk${x.icon?" ic":""}" href="${esc(x.url)}" 
 /* 긴 소개 글(versions.json의 intro): [제목] 줄은 굵게, 주소는 링크로 */
 const introBox=(t,title='자세한 소개')=>`<details class="guide"><summary>${title}</summary><p class="intro">${esc(t).replace(/^\[(.+)\]$/gm,'<b>$1</b>').replace(/^■ .+$/gm,'<b>$&</b>').replace(/https:\/\/[^\s]+/g,'<a href="$&" target="_blank" rel="noopener">$&</a>')}</p></details>`;
 const render=(list,ul,cnt)=>{
-  ul.innerHTML=list.map(x=>`<li class="item"><details class="sub"><summary><div class="app${x.id==='pdfdiet'?' lt':''}" aria-hidden="true">${ICONS[x.id]?`<img src="${ICONS[x.id]}" alt="">`:esc(x.mark)}</div><div><h3>${esc(x.name)}</h3>${(x.desc||DESCS[x.id])?`<div class="desc">${esc(x.desc||DESCS[x.id])}</div>`:''}<div class="ver">${x.note?`<span>${esc(x.note)}</span>`:`<span>최신 버전 <b>${x.version?esc(x.version):'등록 전'}</b></span>`}${x.date?`<span>${esc(x.date)}</span>`:''}</div></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>${x.files.length?`<div class="files">${x.files.map(fileRow).join('')}${x.intro?introBox(x.intro):''}${x.privacy?introBox(x.privacy,'개인정보, 이렇게 다룹니다'):''}</div>`:'<p class="empty2">아직 등록된 파일이 없습니다.</p>'}</details></li>`).join('');
+  ul.innerHTML=list.map(x=>`<li class="item"><details class="sub"><summary><div class="app${x.id==='pdfdiet'?' lt':''}" aria-hidden="true">${ICONS[x.id]?`<img src="${ICONS[x.id]}" alt="">`:esc(x.mark)}</div><div><h3>${esc(x.name)}</h3>${(x.desc||DESCS[x.id])?`<div class="desc">${esc(x.desc||DESCS[x.id])}</div>`:''}<div class="ver">${x.note?`<span>${esc(x.note)}</span>`:`<span>최신 버전 <b>${x.version?esc(x.version):'등록 전'}</b></span>`}${x.date?`<span>${esc(x.date)}</span>`:''}</div></div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>${x.files.length?`<div class="files">${x.safe?`<p class="safe">🔒 ${esc(x.safe)}</p>`:''}${x.files.map(fileRow).join('')}${x.intro?introBox(x.intro):''}${x.privacy?introBox(x.privacy,'개인정보, 이렇게 다룹니다'):''}</div>`:'<p class="empty2">아직 등록된 파일이 없습니다.</p>'}</details></li>`).join('');
   cnt.textContent=list.length+'개';
 };
 /* 방문자 = 시작값 351 + 2026-12-24부터 GoatCounter가 센 첫 화면 방문 수 */
