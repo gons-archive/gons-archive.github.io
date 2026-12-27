@@ -32,7 +32,7 @@
         {
           "key": "viewer-android",
           "label": "안드로이드",
-          "size": "3.4MB",
+          "size": "8.0 이상",
           "guide": "img/viewer-android.jpg",
           "url": "https://naver.me/xYNfce9B",
           "btn": "다운로드",
@@ -41,7 +41,6 @@
         {
           "key": "viewer-pc",
           "label": "PC (Windows)",
-          "size": "6.2MB",
           "guide": "img/viewer-pc.jpg",
           "url": "https://naver.me/GwfvzJvZ",
           "btn": "다운로드",
@@ -52,7 +51,7 @@
           "label": "아이폰",
           "url": "https://gonsviewer.pages.dev/",
           "btn": "열기",
-          "size": "웹앱 · 설치 파일 없음",
+          "size": "웹앱",
           "guide": "img/viewer-iphone.jpg",
           "guideTitle": "사용 방법",
           "newtab": true
@@ -62,8 +61,7 @@
           "label": "사용 설명서 (PDF)",
           "url": "files/GonsViewer-Manual.pdf",
           "btn": "보기",
-          "newtab": true,
-          "size": "1.7MB"
+          "newtab": true
         }
       ],
       "desc": "광고 없는 통합 뷰어"
@@ -78,7 +76,7 @@
         {
           "key": "direct-android",
           "label": "안드로이드",
-          "size": "152KB",
+          "size": "8.0 이상",
           "guide": "img/direct-android.jpg",
           "url": "https://naver.me/FP84ec75",
           "btn": "다운로드",
@@ -87,7 +85,6 @@
         {
           "key": "direct-pc",
           "label": "PC (Windows)",
-          "size": "315KB",
           "guide": "img/direct-pc.jpg",
           "guideTitle": "사용 방법",
           "url": "https://naver.me/Fc6ogNRD",
@@ -99,7 +96,7 @@
           "label": "아이폰·아이패드",
           "url": "https://gons-direct.pages.dev/",
           "btn": "열기",
-          "size": "웹앱 · 설치 파일 없음",
+          "size": "웹앱",
           "guide": "img/direct-iphone.jpg",
           "guideTitle": "사용 방법",
           "newtab": true
@@ -109,8 +106,7 @@
           "label": "사용 설명서 (PDF)",
           "url": "files/GonsDirect-Manual.pdf",
           "btn": "보기",
-          "newtab": true,
-          "size": "346KB"
+          "newtab": true
         }
       ],
       "desc": "서버에 저장하지 않고 기기끼리 바로 보내는 파일 전송"
@@ -125,7 +121,6 @@
         {
           "key": "pdfdiet-pc",
           "label": "PC (Windows)",
-          "size": "5.4MB",
           "guide": "img/pdfdiet-pc.jpg",
           "guideTitle": "실행 방법",
           "url": "https://naver.me/G8fAHPFZ",
@@ -137,8 +132,7 @@
           "label": "사용 설명서 (PDF)",
           "url": "files/PDFDiet-Manual.pdf",
           "btn": "보기",
-          "newtab": true,
-          "size": "1.3MB"
+          "newtab": true
         }
       ],
       "desc": "PDF 용량을 줄이고 큰 파일은 나눠 주는 프로그램"
@@ -173,8 +167,7 @@
           "label": "사용 설명서 (PDF)",
           "url": "files/HarborCodeSearch-Manual.pdf",
           "btn": "보기",
-          "newtab": true,
-          "size": "0.7MB"
+          "newtab": true
         }
       ],
       "desc": "항만·어항 설계기준, 표준시방서, 전문시방서 통합 검색"
@@ -207,8 +200,7 @@
           "label": "사용 설명서 (PDF)",
           "url": "files/PortDictionary-Manual.pdf",
           "btn": "보기",
-          "newtab": true,
-          "size": "0.3MB"
+          "newtab": true
         }
       ],
       "desc": "항만용어사전(2021 개정판) 2,222개 용어 검색과 퀴즈. 한 번 열어 두면 인터넷 없이 사용 가능"
@@ -241,8 +233,7 @@
           "label": "사용 설명서 (PDF)",
           "url": "files/Pumsem-Manual.pdf",
           "btn": "보기",
-          "newtab": true,
-          "size": "0.9MB"
+          "newtab": true
         }
       ],
       "desc": "2026 건설공사 표준품셈 · 서울형품셈 2.0 검색 앱. 한 번 저장하면 인터넷 없이 사용 가능"
@@ -275,8 +266,7 @@
           "label": "사용 설명서 (PDF)",
           "url": "files/PortMasterPlan-Manual.pdf?v=16",
           "btn": "보기",
-          "newtab": true,
-          "size": "0.3MB"
+          "newtab": true
         }
       ],
       "desc": "항만별 평면도와 개발 규모 표. 한 번 저장하면 인터넷 없이 사용 가능"
