@@ -446,11 +446,11 @@ try{on=sessionStorage.getItem('wxoff')!=='1'}catch(e){}
 const R=(a,b)=>a+Math.random()*(b-a);
 const mk=top=>{if(kind==='snow'){const z=Math.random();return{x:R(-20,W+20),y:top?-12:R(-H,H),z,r:2.2+z*4.2,v:22+z*42,a:R(0,6.28),w:R(.5,1.3),s:R(6,20)}}return{x:R(-20,W+60),y:top?R(-60,-10):R(-H,H),l:R(11,20),v:R(520,760),o:R(.22,.5)}};
 const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H&&P.length)return;W=w;H=h;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
-  P=Array.from({length:Math.round((kind==='snow'?42:46)*Math.max(.7,Math.min(W,1000)/393*(H/800)))},()=>mk(false))};
+  P=Array.from({length:Math.round((kind==='snow'?56:46)*Math.max(.7,Math.min(W,1000)/393*(H/800)))},()=>mk(false))};
 const setup=()=>{if(cv)return;cv=document.createElement('canvas');cv.id='wxcv';cv.setAttribute('aria-hidden','true');document.body.append(cv);c=cv.getContext('2d');
-  dot=document.createElement('canvas');dot.width=dot.height=32;const g=dot.getContext('2d'),r=g.createRadialGradient(16,16,2,16,16,15);r.addColorStop(0,'#fff');r.addColorStop(.4,'#f4f8ff');r.addColorStop(.72,'#d3e0f5e0');r.addColorStop(1,'#c3d3ee00');g.fillStyle=r;g.fillRect(0,0,32,32)};
+  dot=document.createElement('canvas');dot.width=dot.height=32;const g=dot.getContext('2d'),r=g.createRadialGradient(16,16,2,16,16,15);r.addColorStop(0,'#fff');r.addColorStop(.4,'#f4f8ff');r.addColorStop(.7,'#bfd1f0');r.addColorStop(1,'#b3c7ea00');g.fillStyle=r;g.fillRect(0,0,32,32)};
 const draw=t=>{raf=requestAnimationFrame(draw);const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;c.clearRect(0,0,W,H);
-  if(kind==='snow'){const wind=Math.sin(t/5200)*9;for(const p of P){p.a+=dt*p.w;p.y+=p.v*dt;p.x+=(wind+Math.cos(p.a)*p.s)*dt;if(p.y>H+12)Object.assign(p,mk(true));c.globalAlpha=.8*(.55+.45*p.z);const d=p.r*2.3;c.drawImage(dot,p.x-d/2,p.y-d/2,d,d)}}
+  if(kind==='snow'){const wind=Math.sin(t/5200)*9;for(const p of P){p.a+=dt*p.w;p.y+=p.v*dt;p.x+=(wind+Math.cos(p.a)*p.s)*dt;if(p.y>H+12)Object.assign(p,mk(true));c.globalAlpha=.65+.35*p.z;const d=p.r*2.3;c.drawImage(dot,p.x-d/2,p.y-d/2,d,d)}}
   else{if(t-edgeT>250){edgeT=t;edges=[...document.querySelectorAll('.nt-banner,.card,section.folder[data-open=true]')].map(e=>e.getBoundingClientRect()).filter(r=>r.top>0&&r.top<H).map(r=>({a:r.left+14,b:r.right-14,y:r.top}))}
     c.lineCap='round';c.lineWidth=1.3;c.strokeStyle=c.fillStyle='#5b7db3';
     for(const p of P){const y0=p.y;p.y+=p.v*dt;p.x-=p.v*.1*dt;
@@ -458,10 +458,10 @@ const draw=t=>{raf=requestAnimationFrame(draw);const dt=Math.min(.05,Math.max(0,
       if(p.y>H+20)Object.assign(p,mk(true));c.globalAlpha=p.o;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x+p.l*.1,p.y-p.l);c.stroke()}
     S=S.filter(s=>(s.t-=dt)>0);for(const s of S){s.v+=320*dt;s.x+=s.u*dt;s.y+=s.v*dt;c.globalAlpha=Math.min(.7,s.t*3);c.beginPath();c.arc(s.x,s.y,1.2,0,7);c.fill()}}
   c.globalAlpha=1};
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const play=()=>{cancelAnimationFrame(raf);const go=kind&&on;if(go)root.dataset.wx=kind;else delete root.dataset.wx;if(c)c.clearRect(0,0,W,H);if(!go||still||document.hidden)return;setup();size();last=performance.now();raf=requestAnimationFrame(draw)};
+/* 휴대폰의 '애니메이션 줄이기'가 켜져 있어도 내린다. 원하지 않으면 날씨 버튼으로 끈다 */
+const play=()=>{cancelAnimationFrame(raf);const go=kind&&on;if(go)root.dataset.wx=kind;else delete root.dataset.wx;if(c)c.clearRect(0,0,W,H);if(!go||document.hidden)return;setup();size();last=performance.now();raf=requestAnimationFrame(draw)};
 const show=(k,p)=>{if(k!==kind){P=[];S=[]}kind=k;place=p;chip.hidden=src.hidden=!k;
-  if(k){const w=k==='snow'?'눈':'비';chip.innerHTML=(k==='snow'?'❄️ ':'🌧️ ')+'<span class="rg"></span>'+w;chip.querySelector('.rg').textContent=p+' · ';chip.setAttribute('aria-pressed',on);chip.setAttribute('aria-label',p+' '+w+', 날씨 효과')}play()};
+  if(k){const w=k==='snow'?'눈':'비';chip.innerHTML=(k==='snow'?'❄️ ':'🌧️ ')+'<span class="rg"></span>'+w;chip.querySelector('.rg').textContent=p+' · ';if(!on)chip.append(' (꺼짐)');chip.setAttribute('aria-pressed',on);chip.setAttribute('aria-label',p+' '+w+', 날씨 효과')}play()};
 chip.onclick=()=>{on=!on;try{sessionStorage.setItem('wxoff',on?'0':'1')}catch(e){}show(kind,place)};
 addEventListener('resize',()=>{if(cv&&kind&&on)size()});
 const get=async u=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),6000);try{const r=await fetch(u,{signal:a.signal});return r.ok?await r.json():null}catch(e){return null}finally{clearTimeout(t)}};
