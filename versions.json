@@ -180,6 +180,40 @@
       "desc": "항만·어항 설계기준, 표준시방서, 전문시방서 통합 검색"
     },
     {
+      "id": "portdic",
+      "name": "항만용어사전 검색",
+      "mark": "용",
+      "version": "1.5",
+      "date": "2026.12.27",
+      "files": [
+        {
+          "key": "portdic-web",
+          "label": "열기",
+          "url": "https://port-dic.pages.dev/",
+          "btn": "열기",
+          "size": "PC·안드로이드·아이폰 공용",
+          "newtab": true
+        },
+        {
+          "key": "portdic-guide",
+          "label": "사용 방법",
+          "url": "img/portdic-all.jpg",
+          "btn": "보기",
+          "size": "그림 안내",
+          "newtab": true
+        },
+        {
+          "key": "portdic-manual",
+          "label": "사용 설명서 (PDF)",
+          "url": "files/PortDictionary-Manual.pdf",
+          "btn": "보기",
+          "newtab": true,
+          "size": "0.3MB"
+        }
+      ],
+      "desc": "항만용어사전(2021 개정판) 2,222개 용어 검색과 퀴즈. 한 번 열어 두면 인터넷 없이 사용 가능"
+    },
+    {
       "id": "pumsem",
       "name": "품셈",
       "mark": "품",
