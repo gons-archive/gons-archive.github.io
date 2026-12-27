@@ -12,8 +12,8 @@
     },
     {
       "date": "2026-12-24",
-      "title": "Gon's viewer 3.4 · Gon's Direct 3.5 업데이트",
-      "body": "Gon's viewer 3.4 버전과 Gon's Direct 3.5 버전으로 업데이트했습니다. Gon's Software 폴더에서 받아 주세요."
+      "title": "Gon's viewer 3.4 · Gon's Direct 3.7 업데이트",
+      "body": "Gon's viewer 3.4 버전과 Gon's Direct 3.7 버전으로 업데이트했습니다. Gon's Software 폴더에서 받아 주세요."
     },
     {
       "date": "2026-12-23",
@@ -72,15 +72,15 @@
       "id": "direct",
       "name": "Gon's Direct",
       "mark": "D",
-      "version": "3.5",
-      "date": "2026.12.24",
+      "version": "3.7",
+      "date": "2026.12.27",
       "files": [
         {
           "key": "direct-android",
           "label": "안드로이드",
           "size": "152KB",
           "guide": "img/direct-android.jpg",
-          "url": "https://naver.me/FjmAzS2m",
+          "url": "https://naver.me/FP84ec75",
           "btn": "다운로드",
           "newtab": true
         },
@@ -90,7 +90,7 @@
           "size": "315KB",
           "guide": "img/direct-pc.jpg",
           "guideTitle": "사용 방법",
-          "url": "https://naver.me/5qLFYMMc",
+          "url": "https://naver.me/Fc6ogNRD",
           "btn": "다운로드",
           "newtab": true
         },
