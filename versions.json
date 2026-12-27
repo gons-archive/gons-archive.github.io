@@ -323,14 +323,14 @@
       "id": "gonsputting",
       "name": "Gon's Putting",
       "mark": "P",
-      "version": "3.9",
+      "version": "4.0",
       "date": "2026.12.28",
       "desc": "3D 그린에서 라이를 읽고 넣는 퍼팅 게임. 36홀, 최대 4명 실시간 대결",
       "files": [
         {
           "key": "gonsputting-android",
           "label": "안드로이드",
-          "url": "https://naver.me/xYNJ4uC5",
+          "url": "https://naver.me/GXFZAY4w",
           "btn": "다운로드",
           "newtab": true,
           "size": "8.0 이상"
