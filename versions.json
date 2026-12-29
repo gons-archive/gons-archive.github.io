@@ -1,6 +1,11 @@
 {
   "notices": [
     {
+      "date": "2026-12-29",
+      "title": "Gon's Putting 5.0 업데이트",
+      "body": "3D 그린 퍼팅 게임 Gon's Putting을 5.0 버전으로 업데이트했습니다. 안드로이드와 아이폰 모두 Gon's Playground 폴더에서 이용해 주세요."
+    },
+    {
       "date": "2026-12-26",
       "title": "Gon's CS · Gon's Putting 공개",
       "body": "12개 장르 상식 퀴즈 Gon's CS와 3D 그린 퍼팅 게임 Gon's Putting을 올렸습니다. Gon's CS는 최대 8명, Gon's Putting은 최대 4명까지 친구와 대결할 수 있습니다. Gon's Playground 폴더에서 받아 주세요."
@@ -323,14 +328,14 @@
       "id": "gonsputting",
       "name": "Gon's Putting",
       "mark": "P",
-      "version": "4.0",
-      "date": "2026.12.28",
+      "version": "5.0",
+      "date": "2026.12.29",
       "desc": "3D 그린에서 라이를 읽고 넣는 퍼팅 게임. 36홀, 최대 4명 실시간 대결",
       "files": [
         {
           "key": "gonsputting-android",
           "label": "안드로이드",
-          "url": "https://naver.me/GXFZAY4w",
+          "url": "https://naver.me/xYNJez0N",
           "btn": "다운로드",
           "newtab": true,
           "size": "8.0 이상"
