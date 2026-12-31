@@ -1,6 +1,11 @@
 {
   "notices": [
     {
+      "date": "2027-01-01",
+      "title": "Gon's Stretch 공개",
+      "body": "하루 9분, 샴푸와 같이 하는 모닝 스트레칭 앱 Gon's Stretch를 올렸습니다. 안드로이드와 아이폰 모두 Gon's Playground 폴더에서 이용해 주세요."
+    },
+    {
       "date": "2026-12-26",
       "title": "Gon's CS · Gon's Putting 공개",
       "body": "12개 장르 상식 퀴즈 Gon's CS와 3D 그린 퍼팅 게임 Gon's Putting을 올렸습니다. Gon's CS는 최대 8명, Gon's Putting은 최대 4명까지 친구와 대결할 수 있습니다. Gon's Playground 폴더에서 받아 주세요."
@@ -345,6 +350,32 @@
         }
       ],
       "intro": "[눈으로 라이를 읽고, 방향과 힘으로 넣는다]\n\n실제 필드처럼 꾸민 3D 그린에서 라이를 읽고 퍼팅하는 게임입니다. 경사와 그린스피드를 보고 방향을 잡은 뒤, 움직이는 바늘을 원하는 힘에서 터치하면 공이 굴러갑니다.\n\n- 백돌이부터 프로까지 난이도 4단계, 모두 36홀\n- 라이가 어려울 때 방향과 힘을 알려 주는 캐디\n- 비, 눈, 강풍에 따라 달라지는 그린과 자연의 소리\n- 최대 4명이 각자 폰으로 겨루는 실시간 대결\n\n안드로이드 8.0 이상과 아이폰에서 쓸 수 있습니다. 광고가 없고, 대결할 때만 인터넷이 필요합니다."
+    },
+    {
+      "id": "gonsstretch",
+      "name": "Gon's Stretch",
+      "mark": "S",
+      "version": "5.5",
+      "date": "2027.01.01",
+      "desc": "하루 9분, 샴푸와 같이 하는 모닝 스트레칭",
+      "files": [
+        {
+          "key": "gonsstretch-android",
+          "label": "안드로이드",
+          "size": "8.0 이상",
+          "url": "https://naver.me/FvTpxWNe",
+          "btn": "다운로드",
+          "newtab": true
+        },
+        {
+          "key": "gonsstretch-ios",
+          "label": "아이폰",
+          "size": "웹앱",
+          "url": "https://gons-stretch.pages.dev/",
+          "btn": "열기",
+          "newtab": true
+        }
+      ]
     }
   ],
   "links": [
