@@ -390,15 +390,15 @@
       "id": "gonsstretch",
       "name": "Gon's Stretch",
       "mark": "S",
-      "version": "5.5",
-      "date": "2027.01.01",
+      "version": "5.6",
+      "date": "2027.01.02",
       "desc": "하루 9분, 샴푸와 같이 하는 모닝 스트레칭",
       "files": [
         {
           "key": "gonsstretch-android",
           "label": "안드로이드",
           "size": "8.0 이상",
-          "url": "https://naver.me/FXnyx1qK",
+          "url": "https://naver.me/IGsBiHog",
           "btn": "다운로드",
           "newtab": true,
           "guide": "img/gonsstretch-android.jpg"
